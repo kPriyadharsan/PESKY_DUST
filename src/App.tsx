@@ -2,6 +2,8 @@ import { MotionConfig } from 'motion/react';
 import { createBrowserRouter } from 'react-router';
 import { RouterProvider } from 'react-router/dom';
 import { appRoutes } from './routes/index.tsx';
+import { CartProvider } from './state/cartStore.tsx';
+import { UiProvider } from './state/uiStore.tsx';
 
 type AppRouter = ReturnType<typeof createBrowserRouter>;
 
@@ -14,7 +16,11 @@ interface AppProps {
 export function App({ router = defaultRouter }: AppProps) {
   return (
     <MotionConfig reducedMotion="user">
-      <RouterProvider router={router} />
+      <UiProvider>
+        <CartProvider>
+          <RouterProvider router={router} />
+        </CartProvider>
+      </UiProvider>
     </MotionConfig>
   );
 }

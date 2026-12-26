@@ -31,6 +31,8 @@
     background-color: var(--pd-bezel);
     color: var(--fg-primary);
     font-family: var(--pd-font-sans);
+    overflow-x: clip;
+    overscroll-behavior-x: none;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -43,6 +45,8 @@
     color: var(--fg-primary);
     font-size: var(--pd-text-body);
     line-height: 1.55;
+    overflow-x: clip;
+    overscroll-behavior-x: none;
   }
 
   :focus-visible {

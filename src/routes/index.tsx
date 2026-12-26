@@ -1,95 +1,88 @@
+import { lazy, Suspense } from 'react';
 import type { RouteObject } from 'react-router';
-import { RoutePlaceholder } from './RoutePlaceholder.tsx';
+import { AppShell } from '../components/layout/AppShell.tsx';
+import { ContactRoute } from './ContactRoute.tsx';
+import { HomeRoute } from './HomeRoute.tsx';
+import { NotFoundRoute } from './NotFoundRoute.tsx';
+import { ProductRoute } from './ProductRoute.tsx';
+import { ShopRoute } from './ShopRoute.tsx';
+
+const AboutRoute = lazy(async () => {
+  const mod = await import('./AboutRoute.tsx');
+  return { default: mod.AboutRoute };
+});
+
+const LabRoute = lazy(async () => {
+  const mod = await import('./LabRoute.tsx');
+  return { default: mod.LabRoute };
+});
+
+const FilmsRoute = lazy(async () => {
+  const mod = await import('./FilmsRoute.tsx');
+  return { default: mod.FilmsRoute };
+});
+
+function RouteLoadingFallback({ label }: { label: string }) {
+  return (
+    <main
+      aria-busy="true"
+      className="flex flex-1 items-center justify-center px-[var(--pd-gutter)] pt-24 pb-16"
+    >
+      <p className="tabular-nums-mono text-xs tracking-[0.2em] text-fg-muted uppercase">
+        Loading {label}...
+      </p>
+    </main>
+  );
+}
 
 export const appRoutes: RouteObject[] = [
   {
-    path: '/',
-    element: (
-      <RoutePlaceholder
-        code="01"
-        routeLabel="Home"
-        title="PESKY DUST"
-        summary="Foundation route ready for the mineral-linen horizon intro and interactive product showcase."
-      />
-    ),
-  },
-  {
-    path: '/shop',
-    element: (
-      <RoutePlaceholder
-        code="02"
-        routeLabel="Collection"
-        title="Collection"
-        summary="Foundation route ready for the 3-category, 8-family, 12-SKU showcase stage."
-      />
-    ),
-  },
-  {
-    path: '/shop/:slug',
-    element: (
-      <RoutePlaceholder
-        code="03"
-        routeLabel="Product Detail"
-        title="Product Detail"
-        summary="Foundation route ready for deep-linked variant detail views and demo bag actions."
-        polarity="light"
-      />
-    ),
-  },
-  {
-    path: '/about',
-    element: (
-      <RoutePlaceholder
-        code="04"
-        routeLabel="Material Archive"
-        title="Material Archive"
-        summary="Foundation route ready for scroll-friendly architectural specimen plates."
-      />
-    ),
-  },
-  {
-    path: '/lab',
-    element: (
-      <RoutePlaceholder
-        code="05"
-        routeLabel="Studio Lab"
-        title="Studio Lab"
-        summary="Foundation route ready for client-side interactive material and acoustic experiments."
-      />
-    ),
-  },
-  {
-    path: '/films',
-    element: (
-      <RoutePlaceholder
-        code="06"
-        routeLabel="Motion Archive"
-        title="Motion Archive"
-        summary="Foundation route ready for captioned visual essays and slide-reel playback."
-      />
-    ),
-  },
-  {
-    path: '/contact',
-    element: (
-      <RoutePlaceholder
-        code="07"
-        routeLabel="Studio Desk"
-        title="Studio Desk"
-        summary="Foundation route ready for the demo-only inquiry form and fictional brand notice."
-      />
-    ),
-  },
-  {
-    path: '*',
-    element: (
-      <RoutePlaceholder
-        code="404"
-        routeLabel="Not Found"
-        title="Page Not Found"
-        summary="The requested route does not exist in this PESKY DUST storefront foundation."
-        isNotFound
-      />
-    ),
+    element: <AppShell />,
+    children: [
+      {
+        path: '/',
+        element: <HomeRoute />,
+      },
+      {
+        path: '/shop',
+        element: <ShopRoute />,
+      },
+      {
+        path: '/shop/:slug',
+        element: <ProductRoute />,
+      },
+      {
+        path: '/about',
+        element: (
+          <Suspense fallback={<RouteLoadingFallback label="Material Archive" />}>
+            <AboutRoute />
+          </Suspense>
+        ),
+      },
+      {
+        path: '/lab',
+        element: (
+          <Suspense fallback={<RouteLoadingFallback label="Studio Lab" />}>
+            <LabRoute />
+          </Suspense>
+        ),
+      },
+      {
+        path: '/films',
+        element: (
+          <Suspense fallback={<RouteLoadingFallback label="Motion Archive" />}>
+            <FilmsRoute />
+          </Suspense>
+        ),
+      },
+      {
+        path: '/contact',
+        element: <ContactRoute />,
+      },
+      {
+        path: '*',
+        element: <NotFoundRoute />,
+      },
+    ],
   },
 ];

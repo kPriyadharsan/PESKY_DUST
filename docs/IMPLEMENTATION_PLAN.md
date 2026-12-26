@@ -5,7 +5,7 @@
 > **Reference Policy**: Informed by sanitized design and interaction patterns from private Stage 1 browser research retained outside this repository. No unredacted reference report, personal data, business registration information, commercial copy, product data, or assets are included in this repository.  
 > **Brand Status**: **Locked — PESKY DUST** (*"Objects of quiet utility."*). Minimal architectural luxury with tactile materiality and a slightly playful, unconventional undertone — never childish, messy, cleaning-themed, or literal dust.  
 > **Project Goal**: Build a standalone, portfolio-grade, interactive everyday-carry and accessories e-commerce storefront with an entirely original fictional brand, content, visual identity, and architecture. This is **not** a developer portfolio website.  
-> **Status**: Milestone 0 (Foundation) executed. Stopped prior to Milestone 1.
+> **Status**: **Milestones 0–6 COMPLETED & VERIFIED** (M0 committed at `a440990`; M1–M6 completed in local workspace — uncommitted pending explicit user Git authorization).
 
 ---
 

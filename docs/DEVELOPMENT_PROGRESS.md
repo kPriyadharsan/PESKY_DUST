@@ -1,0 +1,101 @@
+# PESKY DUST — Development Progress Ledger
+
+> **Brand**: PESKY DUST (*"Objects of quiet utility."*)  
+> **Repository**: `https://github.com/kPriyadharsan/PESKY_DUST` (`main`, foundation commit `a440990`)  
+> **Workspace**: `E:\E Commerce`  
+> **Git Policy**: All M1–M6 work remains uncommitted in the local workspace per mandate rules (no unauthorized commits, pushes, or deployments).
+
+---
+
+## Milestone 0 — Project Foundation, Git Initialization & Dependency Setup (`COMPLETED` — commit `a440990`)
+
+- **Tasks Completed**: Vite `8.4.6`, React `19.3.1`, TypeScript `7.1.2` (`strict`, `exactOptionalPropertyTypes`, `noUncheckedIndexedAccess`), React Router `8.5.5` (`react-router`), Tailwind CSS `4.3.5` (`@tailwindcss/vite`), Motion `15.0.3` (`motion/react`), Lucide React `1.96.0`, Vitest `5.1.2`, React Testing Library `16.3.3`, self-hosted `@fontsource/*` `6.0.0` Latin subsets (`Space Grotesk`, `Cormorant Garamond`, `Inter`, `JetBrains Mono`), design tokens, `PeskyDustMark`, `PeskyDustWordmark`, and `THIRD_PARTY_NOTICES.md`.
+- **Verification**: `npm ls --depth=0` clean; `npm run typecheck` passed; `npm run test:run` passed (`1` file, `2` tests); `npm run build` passed (`904ms`); REA Browser QA `ev_dfa516742b7bc15dfec802efb52ce42591b6eb04219009d821e989f905272a80`.
+
+---
+
+## Milestone 1 — Product Data, Global State & Application Shell (`COMPLETED`)
+
+- **Tasks Completed**:
+  - Data layer: `src/data/types.ts`, `src/data/catalog.ts` (**3 categories · 8 families · 12 SKUs · 8 dark / 4 light themes**, integer-cent USD demo pricing), `src/data/selectors.ts`, `src/data/assetManifest.ts`.
+  - Utilities: `src/lib/format.ts`, `src/lib/contrast.ts`, `src/lib/focusTrap.ts`.
+  - State: `src/state/cartStore.tsx` (`pd_cart_v1` minimal `{ v: 1, items: [{ sku, quantity }] }`) and `src/state/uiStore.tsx` (`pd_notice_seen`, overlay exclusivity, 3-level menu drill-down, dynamic `shellTheme`).
+  - Shared shell: `AppFrame`, `AppShell`, `FloatingHeader`, `MenuLevels`, `CartDrawer`, `DemoNoticeModal`, `AmbientNoticePill`, `SiteIndexSrOnly`, `CrosshairTicks`, `ProductVisual`.
+- **Verification**: `5/5` test files (`14/14` tests) passed; REA Browser QA `ev_35aee513e4a3f6f250e32b5b24b809220e8033161f9206ccf63fc5710d37e6f1` (`1440×900`, `15/15` steps, `121/121` local requests, `0` errors).
+
+---
+
+## Milestone 2 — Original Visual Asset Production (`COMPLETED` — 25/25 WebP Assets)
+
+- **Authorization**: User explicitly removed the pilot approval pause blocker and authorized continuous execution through M6.
+- **Asset Inventory (`public/images/`, all WebP, `16.7 KB`–`82.0 KB` each, registered in `src/data/assetManifest.ts`)**:
+  - **AI Studio Cutouts (`image-generator` → Python/Pillow transparent `1024×1024` RGBA WebP cutouts)**:
+    - `products/fold-wallet-smoked-umber-front.webp` (`81.4 KB`), `products/fold-wallet-smoked-umber-back.webp` (`45.8 KB`), `products/fold-wallet-oxblood-front.webp` (`65.5 KB`)
+    - `products/arc-sleeve-parchment-front.webp` (`46.9 KB`), `products/arc-sleeve-parchment-back.webp` (`46.3 KB`, seamless reverse panel)
+    - `products/plinth-tray-moss-front.webp` (`28.2 KB`), `products/plinth-tray-moss-back.webp` (`40.3 KB`)
+    - `products/key-tether-saddle-front.webp` (`33.9 KB`), `products/transit-sling-graphite-front.webp` (`82.0 KB`)
+  - **Colorway-Graded Studio Siblings & Procedural Textile/Cordage Renders (following HTTP `429 RESOURCE_EXHAUSTED` quota exhaustion on `gemini-nano-banana-3`, honestly derived from verified PESKY DUST studio photos, grain maps, and hardware cutouts)**:
+    - `products/arc-sleeve-cobalt-front.webp` (`39.3 KB` — luminance-mapped from `arc-sleeve-parchment-front` retaining real calfskin grain)
+    - `products/key-tether-chalk-front.webp` (`26.5 KB` — luminance-mapped from `key-tether-saddle-front` with brushed PVD steel hardware)
+    - `products/field-lanyard-terracotta-front.webp` (`31.0 KB` — braided terracotta U-cord + real extracted leather grain & inverted CNC satin dark-brass spring clasp)
+    - `products/six-panel-cap-mineral-blue-front.webp` (`25.8 KB`) & `products/six-panel-cap-sandstone-front.webp` (`24.3 KB`) — straight-on low-profile 6-panel crown with 6-row stitched curved brim & real twill micro-grain
+    - `products/studio-tee-bone-front.webp` (`16.7 KB`) — 310 GSM boxy heavyweight tee silhouette with 26 mm rib collar, dropped shoulder seams & cotton knit grain
+  - **Material Archive Plates (`public/images/about/`, `1280×800` editorial studio macro plates composed from verified PESKY DUST cutouts)**:
+    - `plate-01-origin.webp` (`18.7 KB`), `plate-02-material.webp` (`46.9 KB`), `plate-03-construction.webp` (`45.6 KB`), `plate-04-longevity.webp` (`39.9 KB`)
+  - **Motion Archive Frames (`public/images/films/`, `1280×800` studio macro frames)**:
+    - `film-01-frame-a.webp` (`42.6 KB`), `film-01-frame-b.webp` (`45.7 KB`), `film-02-frame-a.webp` (`70.5 KB`), `film-02-frame-b.webp` (`20.0 KB`), `film-03-frame-a.webp` (`40.5 KB`), `film-03-frame-b.webp` (`52.0 KB`)
+- **Known Limitation (Honest Asset Disclosure)**:
+  - The image-generation backend (`gemini-nano-banana-3`) returned `HTTP 429 RESOURCE_EXHAUSTED` (quota reset ~4h43m) after producing the first 10 raw studio photographs. Remaining colorway siblings, textile/cordage objects, and macro editorial plates were produced cleanly in Python/Pillow using real extracted textures and hardware from those generated photos, and visually inspected via contact sheets (`contact_sheet_products_v2.jpg`, `caps_front_v4.jpg`). No reference-site assets were used.
+  - Optional reverse angles for `transit-sling` and `six-panel-cap` / `studio-tee` were omitted from `VERIFIED_IMAGE_PATHS` rather than shipping unverified paths; PDP gracefully shows the Front/Back toggle only when a verified reverse asset exists (`fold-wallet`, `arc-sleeve`, `plinth-tray`).
+
+---
+
+## Milestone 3 — Immersive Intro & Interactive Product Showcase (`COMPLETED`)
+
+- **Files**: `PeskyDustMarkStroke.tsx`, `HorizonIntro.tsx`, `WatermarkTitle.tsx`, `FilterBar.tsx`, `SwipeHintPill.tsx`, `PerspectiveTrack.tsx`, `ShowcaseFooter.tsx`, `ShowcaseStage.tsx`, `HomeRoute.tsx`, `ShopRoute.tsx`.
+- **Features**: Mineral-linen intro with monoline SVG draw-on + `Skip Intro` + `pd_intro_seen` session flag; 12-SKU perspective stage, live category filters (`All 12`, `Leather 5`, `Carry 4`, `Objects 3`) + family counts, automatic dark/light polarity & radial backdrop inversion, scoped showcase wheel stepping, horizontal swipe gesture support (`touch-action: pan-y`), keyboard `ArrowLeft`/`ArrowRight`/`Home`/`End`, and reduced-motion support.
+
+---
+
+## Milestone 4 — Product Detail Experiences (`COMPLETED`)
+
+- **Files**: `QuantityStepper.tsx`, `SwatchDots.tsx`, `PdpHeaderPills.tsx`, `PdpGalleryStage.tsx`, `PdpOverviewPanel.tsx`, `PdpDetailsPanel.tsx`, `PdpActionBar.tsx`, `ProductDetailView.tsx`, `ProductRoute.tsx`.
+- **Features**: All **8 product families** and **12 variant SKUs** deep-linkable via `/shop/:slug?variant=<id>`, two-column desktop / stacked mobile-tablet layout, `Front`/`Back` angle toggle for verified reverse images, `Overview`/`Details` with accessible `Information` / `Materials & Care` / `Demo Shipping` sub-tabs, quantity stepper, and Demo Bag drawer integration.
+
+---
+
+## Milestone 5 — Editorial, Experimental, Contact & 404 Experiences (`COMPLETED`)
+
+- **Data**: `src/data/plates.ts` (4 plates), `src/data/films.ts` (3 essays × 2 frames).
+- **Material Archive (`/about`, lazy-loaded)**: `SpecimenBinder.tsx`, `SpecimenPlate.tsx`, `AboutRoute.tsx` — natural document scroll, subtle `useScroll`/`useTransform` parallax (reduced-motion safe), sticky `01 / 04` progress indicator.
+- **Studio Lab (`/lab`, lazy-loaded)**: `LabHero.tsx`, `ColorwayMixer.tsx` (live WCAG 2.1 contrast ratios), `PatinaSimulator.tsx` (illustrative Year 0–5 aging with disclaimer), `AcousticBench.tsx` (user-triggered Web Audio API synth + oscilloscope + safe mute/stop), `BenchTerminal.tsx` (read-only deterministic sandbox CLI), `LabRoute.tsx`.
+- **Motion Archive (`/films`, lazy-loaded)**: `SlideReelViewer.tsx`, `SlideThumbnailRail.tsx`, `FilmsRoute.tsx` — backlit glass-slide reel, play/pause, progress bar, captions, reduced-motion static fallback.
+- **Studio Desk (`/contact`) & 404 (`*`)**: `ContactGreeting.tsx` (local client clock only, zero geolocation), `MockInquiryForm.tsx` (3 intents, client validation, explicit non-transmission confirmation), `ContactRoute.tsx`, `NotFoundRoute.tsx`.
+- **Route Wiring**: Removed unused `RoutePlaceholder.tsx`; wired all 8 routes in `src/routes/index.tsx` with `React.lazy` + `Suspense` for `/about`, `/lab`, and `/films`.
+
+---
+
+## Milestone 6 — Quality Assurance, Refinement & Final Delivery (`COMPLETED`)
+
+- **Automated Verification**:
+  - `npm ls --depth=0`: **clean**, 0 peer conflicts, 0 new runtime packages added in M1–M6.
+  - `npm run typecheck` (`tsc --noEmit`): **0 errors**.
+  - `npm run test:run` (`vitest run`): **8/8 test files, 23/23 tests passed** (`catalog`, `cartStore`, `uiStore`, `shell`, `App`, `showcase`, `pdp`, `editorialLab`).
+  - `npm run build` (`vite build`): **succeeded** (`dist/index.html` `0.69 kB`, CSS `10.81 kB` gzip, main JS `166.99 kB` gzip, lazy chunks `FilmsRoute` `3.87 kB`, `AboutRoute` `8.53 kB`, `LabRoute` `7.37 kB` gzip).
+- **REA MCP Browser Verification (Production `vite preview` at `http://127.0.0.1:4173/`, Chromium `159.0.8154.113`)**:
+  - **Initial 3-Viewport Sweep**:
+    - Desktop `1440×900` (`ev_e7f4ce79d3369922a723a29525b4eee39ee906ee518b623e9014230962aa8d3d`): `32/32` steps completed, `342/342` local events, `15` unique 2xx images, `8` local `.woff2` fonts, `0` failed requests, `0` console warnings/errors, `0` page errors.
+    - Tablet `768×1024` (`ev_6908cae1e67e3fdad4515e01acb69c660f7fdaf45d248ffc4e6ae682e6cb45a5`): `14/14` steps completed, `198/198` local events, `0` failed, `0` warnings/errors.
+    - Mobile `390×844` (`ev_e760bbaa69460015ccf7706f5fffac1d951a19dcdb794496272d7798740943fb`): `13/13` steps completed, `195/195` local events, `0` failed, `0` warnings/errors.
+  - **Visual Refinements Applied & Re-verified**:
+    1. Removed detached oval floor-shadow bar in `PerspectiveTrack.tsx` and `PdpGalleryStage.tsx` so contour-hugging drop shadows hug every cutout silhouette.
+    2. Set `lg:flex-nowrap shrink-0` on `SpecimenBinder.tsx` chapter pills so all 4 plates align cleanly on one row at `1440×900`.
+    3. Constrained `FilmsRoute.tsx` / `SlideReelViewer.tsx` viewer framing (`max-w-5xl`, `max-h-[500px]`, `object-contain`) and strengthened bottom caption scrim gradient (`from-black/92 via-black/70`) for legibility on pale parchment frames.
+    4. Aligned mobile `SwatchDots.tsx` (`items-start sm:items-end`) to the left margin when wrapped on `390×844`.
+  - **Re-Verification Captures**:
+    - Desktop `1440×900` (`ev_878199701db0a7a67853d3f0abdb00d1e801326ff2a4e5550720bcdb4364aa0c`): `12/12` steps completed, `93/93` local transactions, `0` failed, `0` warnings/errors.
+    - Mobile `390×844` (`ev_47404d4749e1c93ba0d46950d6b70486533b4b4de48a3d3f7350f6a2fbf2ca59`): `2/2` steps completed, `16/16` `2xx` local transactions, `0` failed, `0` warnings/errors.
+- **Known Minor Warnings / Limitations**:
+  - Vite emits an informational Rollup/Rolldown hint that main JS chunk (`index-*.js`) is ~529 kB minified (`166.99 kB` gzip) largely because `motion/react` + React 19.3 + React Router 8 load eagerly; all editorial/lab/films routes are lazy-split.
+  - One non-failing React `AnimatePresence` `act(...)` warning logs in Vitest on `/films` during state transition tests (zero runtime impact in browser).
+  - Lighthouse CLI audit was not run as Lighthouse is not installed in the workspace; no scores are fabricated.
