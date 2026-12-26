@@ -1,5 +1,5 @@
 import type { FilmEssay } from '../../data/films.ts';
-import { isVerifiedImagePath } from '../../data/assetManifest.ts';
+import { isDisplayableImagePath } from '../../data/assetManifest.ts';
 
 interface SlideThumbnailRailProps {
   essays: readonly FilmEssay[];
@@ -21,7 +21,7 @@ export function SlideThumbnailRail({
       {essays.map((essay, idx) => {
         const isActive = idx === activeIndex;
         const preview = essay.frames[0];
-        const hasImage = isVerifiedImagePath(preview.image);
+        const hasImage = isDisplayableImagePath(preview.image);
 
         return (
           <button

@@ -62,7 +62,7 @@ export function ColorwayMixer() {
       <div className="mb-2 flex flex-wrap items-baseline justify-between gap-1 sm:mb-3">
         <div>
           <p className="tabular-nums-mono hidden text-[10px] tracking-[0.2em] text-brass uppercase sm:block">
-            Instrument 01
+            Instrument 02
           </p>
           <h2 id="tool-mixer-heading" className="font-display text-lg font-bold text-fg-primary sm:mt-0.5 sm:text-2xl">
             Colorway Contrast Mixer

@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Link, useSearchParams } from 'react-router';
-import { isVerifiedImagePath } from '../../data/assetManifest.ts';
+import { isDisplayableImagePath } from '../../data/assetManifest.ts';
 import {
   getAdjacentVariantInFamily,
   getCategoryById,
   resolveFamilyVariant,
 } from '../../data/selectors.ts';
 import { useCart } from '../../state/cartStore.tsx';
+import { useCms } from '../../state/cmsStore.tsx';
 import { useUi } from '../../state/uiStore.tsx';
 import { SwatchDots } from '../ui/SwatchDots.tsx';
 import { PdpActionBar } from './PdpActionBar.tsx';
@@ -24,9 +25,10 @@ export function ProductDetailView({ slug }: ProductDetailViewProps) {
   const prefersReducedMotion = useReducedMotion();
   const [searchParams, setSearchParams] = useSearchParams();
   const { addItem, setShellTheme, resetShellTheme, openCart, openDemoNotice } = useCartAndUi();
+  const { products, bestSellerSkus } = useCms();
 
   const requestedVariantId = searchParams.get('variant');
-  const resolved = slug ? resolveFamilyVariant(slug, requestedVariantId) : undefined;
+  const resolved = slug ? resolveFamilyVariant(slug, requestedVariantId, products) : undefined;
 
   const [panelMode, setPanelMode] = useState<PdpPanelMode>('overview');
   const [angle, setAngle] = useState<ImageAngle>('front');
@@ -83,8 +85,8 @@ export function ProductDetailView({ slug }: ProductDetailViewProps) {
 
   const { family, variant } = resolved;
   const categoryDef = getCategoryById(family.category);
-  const hasBackAngle =
-    Boolean(variant.images.back) && isVerifiedImagePath(variant.images.back);
+  const hasBackAngle = Boolean(variant.images.back) && isDisplayableImagePath(variant.images.back);
+  const isBestSeller = bestSellerSkus.includes(variant.sku);
 
   function selectVariant(variantId: string) {
     setSearchParams({ variant: variantId }, { replace: true });
@@ -129,7 +131,7 @@ export function ProductDetailView({ slug }: ProductDetailViewProps) {
                 <PdpOverviewPanel
                   family={family}
                   variant={variant}
-                  categoryLabel={categoryDef.label}
+                  categoryLabel={isBestSeller ? `${categoryDef.label} · Best Seller` : categoryDef.label}
                   hasBackAngle={hasBackAngle}
                   angle={angle}
                   onSelectAngle={setAngle}

@@ -36,19 +36,27 @@ export function getAllFamilies(): readonly ProductFamily[] {
   return PRODUCT_FAMILIES;
 }
 
-export function getFamiliesByCategory(category: CategoryId): ProductFamily[] {
-  return PRODUCT_FAMILIES.filter((family) => family.category === category);
+export function getFamiliesByCategory(
+  category: CategoryId,
+  families: readonly ProductFamily[] = PRODUCT_FAMILIES,
+): ProductFamily[] {
+  return families.filter((family) => family.category === category);
 }
 
-export function getFamilyBySlug(slug: string): ProductFamily | undefined {
-  return PRODUCT_FAMILIES.find((family) => family.slug === slug);
+export function getFamilyBySlug(
+  slug: string,
+  families: readonly ProductFamily[] = PRODUCT_FAMILIES,
+): ProductFamily | undefined {
+  return families.find((family) => family.slug === slug);
 }
 
-export function getAllShowcaseEntries(): ShowcaseEntry[] {
+export function getAllShowcaseEntries(
+  families: readonly ProductFamily[] = PRODUCT_FAMILIES,
+): ShowcaseEntry[] {
   const entries: ShowcaseEntry[] = [];
   let skuIndex = 0;
 
-  for (const family of PRODUCT_FAMILIES) {
+  for (const family of families) {
     for (const variant of family.variants) {
       entries.push({
         family,
@@ -62,8 +70,11 @@ export function getAllShowcaseEntries(): ShowcaseEntry[] {
   return entries;
 }
 
-export function getShowcaseEntriesByFilter(filter: CategoryFilter): ShowcaseEntry[] {
-  const all = getAllShowcaseEntries();
+export function getShowcaseEntriesByFilter(
+  filter: CategoryFilter,
+  families: readonly ProductFamily[] = PRODUCT_FAMILIES,
+): ShowcaseEntry[] {
+  const all = getAllShowcaseEntries(families);
   if (filter === 'all') {
     return all;
   }
@@ -72,8 +83,9 @@ export function getShowcaseEntriesByFilter(filter: CategoryFilter): ShowcaseEntr
 
 export function getVariantBySku(
   sku: string,
+  families: readonly ProductFamily[] = PRODUCT_FAMILIES,
 ): { family: ProductFamily; variant: ProductVariant } | undefined {
-  for (const family of PRODUCT_FAMILIES) {
+  for (const family of families) {
     for (const variant of family.variants) {
       if (variant.sku === sku) {
         return { family, variant };
@@ -92,8 +104,9 @@ export interface ResolvedFamilyVariant {
 export function resolveFamilyVariant(
   slug: string,
   requestedVariantId?: string | null,
+  families: readonly ProductFamily[] = PRODUCT_FAMILIES,
 ): ResolvedFamilyVariant | undefined {
-  const family = getFamilyBySlug(slug);
+  const family = getFamilyBySlug(slug, families);
   if (!family || family.variants.length === 0) {
     return undefined;
   }
@@ -144,26 +157,28 @@ export interface FilterSummary {
   skuCount: number;
 }
 
-export function getFilterSummaries(): FilterSummary[] {
-  const allEntries = getAllShowcaseEntries();
+export function getFilterSummaries(
+  families: readonly ProductFamily[] = PRODUCT_FAMILIES,
+): FilterSummary[] {
+  const allEntries = getAllShowcaseEntries(families);
   const summaries: FilterSummary[] = [
     {
       id: 'all',
       label: 'All Collection',
       shortLabel: 'All',
-      familyCount: PRODUCT_FAMILIES.length,
+      familyCount: families.length,
       skuCount: allEntries.length,
     },
   ];
 
   for (const category of CATEGORIES) {
-    const families = getFamiliesByCategory(category.id);
-    const skuCount = families.reduce((sum, family) => sum + family.variants.length, 0);
+    const catFamilies = getFamiliesByCategory(category.id, families);
+    const skuCount = catFamilies.reduce((sum, family) => sum + family.variants.length, 0);
     summaries.push({
       id: category.id,
       label: category.label,
       shortLabel: category.shortLabel,
-      familyCount: families.length,
+      familyCount: catFamilies.length,
       skuCount,
     });
   }
@@ -171,7 +186,10 @@ export function getFilterSummaries(): FilterSummary[] {
   return summaries;
 }
 
-export function resolveStoredCartLine(line: StoredCartLine): CartItem | null {
+export function resolveStoredCartLine(
+  line: StoredCartLine,
+  families: readonly ProductFamily[] = PRODUCT_FAMILIES,
+): CartItem | null {
   if (
     !line ||
     typeof line.sku !== 'string' ||
@@ -182,7 +200,7 @@ export function resolveStoredCartLine(line: StoredCartLine): CartItem | null {
     return null;
   }
 
-  const found = getVariantBySku(line.sku);
+  const found = getVariantBySku(line.sku, families);
   if (!found) {
     return null;
   }
@@ -207,10 +225,13 @@ export function resolveStoredCartLine(line: StoredCartLine): CartItem | null {
   };
 }
 
-export function resolveCartItems(lines: readonly StoredCartLine[]): CartItem[] {
+export function resolveCartItems(
+  lines: readonly StoredCartLine[],
+  families: readonly ProductFamily[] = PRODUCT_FAMILIES,
+): CartItem[] {
   const resolved: CartItem[] = [];
   for (const line of lines) {
-    const item = resolveStoredCartLine(line);
+    const item = resolveStoredCartLine(line, families);
     if (item) {
       resolved.push(item);
     }

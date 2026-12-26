@@ -123,12 +123,12 @@ export function PerspectiveTrack({
               }}
               transition={
                 prefersReducedMotion
-                  ? { duration: 0.12 }
-                  : { type: 'spring', stiffness: 260, damping: 32, mass: 0.9 }
+                  ? { duration: 0.08 }
+                  : { type: 'spring', stiffness: 440, damping: 36, mass: 0.62 }
               }
               style={{ zIndex }}
               aria-hidden={!isActive}
-              className={`absolute w-[min(250px,36dvh)] sm:w-[min(295px,40dvh)] md:w-[min(340px,44dvh)] lg:w-[min(380px,46dvh)] ${visibilityResponsiveClass} ${
+              className={`absolute w-[min(250px,36dvh)] will-change-transform sm:w-[min(295px,40dvh)] md:w-[min(340px,44dvh)] lg:w-[min(380px,46dvh)] ${visibilityResponsiveClass} ${
                 isVisible ? 'pointer-events-auto' : 'pointer-events-none'
               }`}
             >

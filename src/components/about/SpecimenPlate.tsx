@@ -1,5 +1,5 @@
 import type { SpecimenPlateData } from '../../data/plates.ts';
-import { isVerifiedImagePath } from '../../data/assetManifest.ts';
+import { isDisplayableImagePath } from '../../data/assetManifest.ts';
 import { PeskyDustMark } from '../brand/PeskyDustMark.tsx';
 
 interface SpecimenPlateProps {
@@ -7,7 +7,7 @@ interface SpecimenPlateProps {
 }
 
 export function SpecimenPlate({ plate }: SpecimenPlateProps) {
-  const hasImage = isVerifiedImagePath(plate.image);
+  const hasImage = isDisplayableImagePath(plate.image);
 
   return (
     <article

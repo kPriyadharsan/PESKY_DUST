@@ -57,7 +57,7 @@ export function PatinaSimulator() {
       <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
         <div>
           <p className="tabular-nums-mono text-[11px] tracking-[0.2em] text-brass uppercase">
-            Instrument 02
+            Instrument 03
           </p>
           <h2 id="tool-patina-heading" className="mt-1 font-display text-2xl font-bold text-fg-primary sm:text-3xl">
             Patina Timeline Simulator

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { isVerifiedImagePath } from '../../data/assetManifest.ts';
+import { isDisplayableImagePath } from '../../data/assetManifest.ts';
 import { PeskyDustMark } from '../brand/PeskyDustMark.tsx';
 
 interface ProductVisualProps {
@@ -28,7 +28,7 @@ export function ProductVisual({
   className = '',
 }: ProductVisualProps) {
   const [loadFailed, setLoadFailed] = useState(false);
-  const canRenderImage = isVerifiedImagePath(src) && !loadFailed;
+  const canRenderImage = isDisplayableImagePath(src) && !loadFailed;
 
   if (canRenderImage) {
     const pixelSize = size === 'thumb' ? 112 : size === 'card' ? 480 : 960;

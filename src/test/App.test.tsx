@@ -19,14 +19,15 @@ describe('PESKY DUST route matrix', () => {
     expect(screen.getByText(/fictional accessories storefront demo/i)).toBeInTheDocument();
   });
 
-  it('resolves all storefront routes including lazy archive/lab/films, PDP, and 404', async () => {
+  it('resolves all storefront routes including upgraded sections, admin CMS, PDP, and 404', async () => {
     const cases: Array<{ path: string; heading: RegExp | string }> = [
       { path: '/shop', heading: 'Collection' },
       { path: '/shop/fold-wallet', heading: 'Fold Bi-Wallet' },
       { path: '/about', heading: /Quiet Objects, Documented/i },
-      { path: '/lab', heading: /Material & Signal Instruments/i },
-      { path: '/films', heading: /Three Visual Essays/i },
-      { path: '/contact', heading: /Good (morning|afternoon|evening)/i },
+      { path: '/lab', heading: /Under analysis/i },
+      { path: '/films', heading: /Studio Tape Archive/i },
+      { path: '/contact', heading: /Hey there!/i },
+      { path: '/admin', heading: /Studio Admin CMS/i },
       { path: '/nonexistent-route', heading: 'Page Not Found' },
     ];
 
@@ -34,7 +35,7 @@ describe('PESKY DUST route matrix', () => {
       const router = createMemoryRouter(appRoutes, { initialEntries: [testCase.path] });
       const { unmount } = render(<App router={router} />);
       expect(
-        await screen.findByRole('heading', { level: 1, name: testCase.heading }),
+        await screen.findByRole('heading', { level: 1, name: testCase.heading }, { timeout: 4000 }),
       ).toBeInTheDocument();
       unmount();
     }

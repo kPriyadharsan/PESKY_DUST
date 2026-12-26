@@ -6,8 +6,8 @@ import {
   isCategoryFilter,
 } from '../../data/selectors.ts';
 import type { CategoryFilter } from '../../data/types.ts';
-import { BRAND } from '../../lib/brand.ts';
 import { formatUsd } from '../../lib/format.ts';
+import { useCms } from '../../state/cmsStore.tsx';
 import { useUi } from '../../state/uiStore.tsx';
 import { FilterBar } from './FilterBar.tsx';
 import { PerspectiveTrack } from './PerspectiveTrack.tsx';
@@ -23,10 +23,11 @@ interface ShowcaseStageProps {
 
 export function ShowcaseStage({
   syncCategoryQuery = false,
-  headingText = `${BRAND.name} Collection`,
+  headingText,
   onReplayIntro,
 }: ShowcaseStageProps) {
   const [searchParams, setSearchParams] = useSearchParams();
+  const { brand, products, bestSellerSkus } = useCms();
   const { activeCategory, activeOverlay, setActiveCategory, setShellTheme, resetShellTheme } =
     useUi();
 
@@ -44,12 +45,14 @@ export function ShowcaseStage({
     }
   }, [queryCategory, activeCategory, setActiveCategory]);
 
-  const filterSummaries = useMemo(() => getFilterSummaries(), []);
-  const entries = useMemo(() => getShowcaseEntriesByFilter(activeCategory), [activeCategory]);
+  const filterSummaries = useMemo(() => getFilterSummaries(products), [products]);
+  const entries = useMemo(
+    () => getShowcaseEntriesByFilter(activeCategory, products),
+    [activeCategory, products],
+  );
 
   const safeIndex = entries.length > 0 ? activeIndex % entries.length : 0;
   const activeEntry = entries[safeIndex] ?? entries[0];
-
   const activeTheme = activeEntry?.variant.theme;
 
   useEffect(() => {
@@ -130,8 +133,8 @@ export function ShowcaseStage({
       return;
     }
 
-    // Ignore horizontal wheel/trackpad X scrolling so accidental sideways drift does not disturb browsing.
-    if (Math.abs(event.deltaX) > Math.abs(event.deltaY) || Math.abs(event.deltaY) < 4) {
+    // Ignore horizontal wheel/trackpad X drift completely so browsing stays crisp and unidirectional.
+    if (Math.abs(event.deltaX) > Math.abs(event.deltaY) || Math.abs(event.deltaY) < 3) {
       return;
     }
 
@@ -140,7 +143,7 @@ export function ShowcaseStage({
       return;
     }
 
-    if (now - wheelLastTimeRef.current > 180) {
+    if (now - wheelLastTimeRef.current > 120) {
       wheelAccumRef.current = 0;
     }
     wheelLastTimeRef.current = now;
@@ -150,10 +153,11 @@ export function ShowcaseStage({
     }
     wheelAccumRef.current += event.deltaY;
 
-    if (Math.abs(wheelAccumRef.current) >= 56) {
+    // Fast, responsive threshold & cooldown for smooth continuous product stepping
+    if (Math.abs(wheelAccumRef.current) >= 28) {
       const direction: 1 | -1 = wheelAccumRef.current > 0 ? 1 : -1;
       wheelAccumRef.current = 0;
-      wheelCooldownUntilRef.current = now + 380;
+      wheelCooldownUntilRef.current = now + 135;
       stepSlide(direction);
     }
   }
@@ -163,6 +167,8 @@ export function ShowcaseStage({
   }
 
   const activeFilterMeta = filterSummaries.find((item) => item.id === activeCategory);
+  const resolvedHeading = headingText ?? `${brand.name} Collection`;
+  const isBestSeller = bestSellerSkus.includes(activeEntry.variant.sku);
 
   return (
     <main
@@ -170,16 +176,16 @@ export function ShowcaseStage({
       onWheel={handleStageWheel}
       className="relative flex min-h-0 flex-1 flex-col justify-between overflow-hidden overscroll-x-none px-[var(--pd-gutter)] pt-20 pb-5 md:pt-24 md:pb-7"
     >
-      <h1 className="sr-only">{headingText}</h1>
-      <p className="sr-only">{BRAND.tagline}</p>
-      <p className="sr-only">{BRAND.demoNotice}</p>
+      <h1 className="sr-only">{resolvedHeading}</h1>
+      <p className="sr-only">{brand.tagline}</p>
+      <p className="sr-only">{brand.demoNotice}</p>
 
       <FilterBar
         summaries={filterSummaries}
         activeFilter={activeCategory}
         currentOneBased={safeIndex + 1}
         totalSkus={entries.length}
-        activeFamilyCount={activeFilterMeta?.familyCount ?? 8}
+        activeFamilyCount={activeFilterMeta?.familyCount ?? products.length}
         onSelectFilter={handleSelectFilter}
       />
 
@@ -199,6 +205,7 @@ export function ShowcaseStage({
           activeEntry={activeEntry}
           currentOneBased={safeIndex + 1}
           totalSkus={entries.length}
+          isBestSeller={isBestSeller}
           onPrev={() => stepSlide(-1)}
           onNext={() => stepSlide(1)}
           {...(onReplayIntro ? { onReplayIntro } : {})}

@@ -39,3 +39,23 @@ export const VERIFIED_IMAGE_PATHS = new Set<string>([
 export function isVerifiedImagePath(path: string | undefined): path is string {
   return typeof path === 'string' && VERIFIED_IMAGE_PATHS.has(path);
 }
+
+/**
+ * Allows verified bundled assets plus explicit custom image URLs entered in the local Demo Admin Panel.
+ */
+export function isDisplayableImagePath(path: string | undefined): path is string {
+  if (typeof path !== 'string') {
+    return false;
+  }
+  const trimmed = path.trim();
+  if (!trimmed) {
+    return false;
+  }
+  return (
+    VERIFIED_IMAGE_PATHS.has(trimmed) ||
+    trimmed.startsWith('/images/') ||
+    trimmed.startsWith('https://') ||
+    trimmed.startsWith('http://') ||
+    trimmed.startsWith('data:image/')
+  );
+}

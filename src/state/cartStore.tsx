@@ -12,7 +12,8 @@ import {
   getVariantBySku,
   resolveCartItems,
 } from '../data/selectors.ts';
-import type { CartItem, StoredCartLine, StoredCartPayload } from '../data/types.ts';
+import type { CartItem, ProductFamily, StoredCartLine, StoredCartPayload } from '../data/types.ts';
+import { useCms } from './cmsStore.tsx';
 
 export const CART_STORAGE_KEY = 'pd_cart_v1';
 export const MAX_LINE_QUANTITY = 99;
@@ -24,10 +25,10 @@ export interface CartState {
 }
 
 export type CartAction =
-  | { type: 'ADD_ITEM'; sku: string; quantity?: number }
+  | { type: 'ADD_ITEM'; sku: string; quantity?: number; catalog?: readonly ProductFamily[] }
   | { type: 'INCREMENT_ITEM'; sku: string }
   | { type: 'DECREMENT_ITEM'; sku: string }
-  | { type: 'SET_QUANTITY'; sku: string; quantity: number }
+  | { type: 'SET_QUANTITY'; sku: string; quantity: number; catalog?: readonly ProductFamily[] }
   | { type: 'REMOVE_ITEM'; sku: string }
   | { type: 'CLEAR_CART' }
   | { type: 'HYDRATE_CART'; lines: StoredCartLine[] };
@@ -39,7 +40,10 @@ function clampQuantity(quantity: number): number {
   return Math.min(MAX_LINE_QUANTITY, Math.max(1, Math.trunc(quantity)));
 }
 
-export function sanitizeStoredLines(rawLines: unknown): StoredCartLine[] {
+export function sanitizeStoredLines(
+  rawLines: unknown,
+  catalog?: readonly ProductFamily[],
+): StoredCartLine[] {
   if (!Array.isArray(rawLines)) {
     return [];
   }
@@ -63,7 +67,7 @@ export function sanitizeStoredLines(rawLines: unknown): StoredCartLine[] {
       continue;
     }
 
-    if (!getVariantBySku(sku)) {
+    if (!getVariantBySku(sku, catalog)) {
       continue;
     }
 
@@ -88,7 +92,10 @@ function getSafeLocalStorage(): Storage | null {
   }
 }
 
-export function readStoredCartLines(storage: Storage | null = getSafeLocalStorage()): StoredCartLine[] {
+export function readStoredCartLines(
+  storage: Storage | null = getSafeLocalStorage(),
+  catalog?: readonly ProductFamily[],
+): StoredCartLine[] {
   if (!storage) {
     return [];
   }
@@ -100,12 +107,12 @@ export function readStoredCartLines(storage: Storage | null = getSafeLocalStorag
     }
     const parsed: unknown = JSON.parse(raw);
     if (Array.isArray(parsed)) {
-      return sanitizeStoredLines(parsed);
+      return sanitizeStoredLines(parsed, catalog);
     }
     if (parsed && typeof parsed === 'object') {
       const payload = parsed as Partial<StoredCartPayload>;
       if (payload.v === 1 && Array.isArray(payload.items)) {
-        return sanitizeStoredLines(payload.items);
+        return sanitizeStoredLines(payload.items, catalog);
       }
     }
     return [];
@@ -143,7 +150,7 @@ export function writeStoredCartLines(
 export function cartReducer(state: CartState, action: CartAction): CartState {
   switch (action.type) {
     case 'ADD_ITEM': {
-      if (!getVariantBySku(action.sku)) {
+      if (!getVariantBySku(action.sku, action.catalog)) {
         return state;
       }
       const addQty = clampQuantity(action.quantity ?? 1);
@@ -213,7 +220,7 @@ export function cartReducer(state: CartState, action: CartAction): CartState {
           lines: state.lines.filter((line) => line.sku !== action.sku),
         };
       }
-      if (!getVariantBySku(action.sku)) {
+      if (!getVariantBySku(action.sku, action.catalog)) {
         return state;
       }
       const clamped = Math.min(MAX_LINE_QUANTITY, nextQuantity);
@@ -284,8 +291,9 @@ export interface CartProviderProps {
 }
 
 export function CartProvider({ children, initialLines }: CartProviderProps) {
+  const { products } = useCms();
   const [state, dispatch] = useReducer(cartReducer, initialLines, (seed) => ({
-    lines: seed ? sanitizeStoredLines(seed) : readStoredCartLines(),
+    lines: seed ? sanitizeStoredLines(seed, products) : readStoredCartLines(undefined, products),
     lastAddedSku: null,
   }));
 
@@ -293,7 +301,7 @@ export function CartProvider({ children, initialLines }: CartProviderProps) {
     writeStoredCartLines(state.lines);
   }, [state.lines]);
 
-  const items = useMemo(() => resolveCartItems(state.lines), [state.lines]);
+  const items = useMemo(() => resolveCartItems(state.lines, products), [state.lines, products]);
   const totalQuantity = useMemo(
     () => items.reduce((sum, item) => sum + item.quantity, 0),
     [items],
@@ -308,9 +316,12 @@ export function CartProvider({ children, initialLines }: CartProviderProps) {
     subtotalCents / DEMO_FREE_SHIPPING_THRESHOLD_CENTS,
   );
 
-  const addItem = useCallback((sku: string, quantity = 1) => {
-    dispatch({ type: 'ADD_ITEM', sku, quantity });
-  }, []);
+  const addItem = useCallback(
+    (sku: string, quantity = 1) => {
+      dispatch({ type: 'ADD_ITEM', sku, quantity, catalog: products });
+    },
+    [products],
+  );
 
   const incrementItem = useCallback((sku: string) => {
     dispatch({ type: 'INCREMENT_ITEM', sku });
@@ -320,9 +331,12 @@ export function CartProvider({ children, initialLines }: CartProviderProps) {
     dispatch({ type: 'DECREMENT_ITEM', sku });
   }, []);
 
-  const setQuantity = useCallback((sku: string, quantity: number) => {
-    dispatch({ type: 'SET_QUANTITY', sku, quantity });
-  }, []);
+  const setQuantity = useCallback(
+    (sku: string, quantity: number) => {
+      dispatch({ type: 'SET_QUANTITY', sku, quantity, catalog: products });
+    },
+    [products],
+  );
 
   const removeItem = useCallback((sku: string) => {
     dispatch({ type: 'REMOVE_ITEM', sku });

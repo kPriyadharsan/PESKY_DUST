@@ -41,6 +41,7 @@ export interface ProductVariant {
   theme: VariantTheme;
   shortNote: string;
   inStockDemo: boolean;
+  isBestSeller?: boolean;
 }
 
 export interface ProductFamily {

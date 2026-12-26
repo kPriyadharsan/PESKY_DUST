@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { getAllShowcaseEntries } from '../../data/selectors.ts';
-import { CATEGORIES, PRODUCT_FAMILIES } from '../../data/catalog.ts';
+import { getAllShowcaseEntries, getVariantBySku } from '../../data/selectors.ts';
 import { useCart } from '../../state/cartStore.tsx';
+import { useCms } from '../../state/cmsStore.tsx';
 import { formatUsd } from '../../lib/format.ts';
 
 interface TerminalEntry {
@@ -10,10 +10,19 @@ interface TerminalEntry {
   output: string;
 }
 
-const QUICK_COMMANDS = ['help', 'catalog', 'materials', 'polarity', 'patina', 'bag', 'clear'] as const;
+const QUICK_COMMANDS = [
+  'help',
+  'bestsellers',
+  'catalog',
+  'materials',
+  'polarity',
+  'bag',
+  'clear',
+] as const;
 
 export function BenchTerminal() {
   const { items, totalQuantity, subtotalCents } = useCart();
+  const { products, categories, bestSellerSkus } = useCms();
   const [input, setInput] = useState('');
   const [entries, setEntries] = useState<TerminalEntry[]>([
     {
@@ -32,13 +41,27 @@ export function BenchTerminal() {
 
     switch (cmd) {
       case 'help':
-        return 'Available commands: help · catalog · materials · polarity · patina · bag · clear';
+        return 'Available commands: help · bestsellers · catalog · materials · polarity · patina · bag · clear';
+
+      case 'bestsellers': {
+        if (bestSellerSkus.length === 0) {
+          return 'No Best Sellers pinned yet. Toggle editions inside /admin.';
+        }
+        const rows = bestSellerSkus
+          .map((sku, idx) => {
+            const match = getVariantBySku(sku, products);
+            if (!match) return null;
+            return `  #${String(idx + 1).padStart(2, '0')} ${match.variant.sku} — ${match.family.name} (${match.variant.editionLabel}) · ${formatUsd(match.variant.priceCents)}`;
+          })
+          .filter(Boolean);
+        return `Pinned Best Sellers (${rows.length}):\n${rows.join('\n')}`;
+      }
 
       case 'catalog': {
-        const lines = CATEGORIES.map(
+        const lines = categories.map(
           (cat) => `  - ${cat.label}: ${cat.familyCount} families / ${cat.skuCount} SKUs`,
         );
-        return `Catalog totals: ${CATEGORIES.length} categories · ${PRODUCT_FAMILIES.length} families · ${getAllShowcaseEntries().length} variant SKUs\n${lines.join('\n')}`;
+        return `Catalog totals: ${categories.length} categories · ${products.length} families · ${getAllShowcaseEntries(products).length} variant SKUs\n${lines.join('\n')}`;
       }
 
       case 'materials':
@@ -51,7 +74,7 @@ export function BenchTerminal() {
         ].join('\n');
 
       case 'polarity': {
-        const all = getAllShowcaseEntries();
+        const all = getAllShowcaseEntries(products);
         const dark = all.filter((entry) => entry.variant.theme.polarity === 'dark').length;
         const light = all.filter((entry) => entry.variant.theme.polarity === 'light').length;
         return `Theme polarity split across ${all.length} SKUs:\n  - dark:  ${dark} editions (light ink)\n  - light: ${light} editions (dark ink)`;
@@ -109,7 +132,7 @@ export function BenchTerminal() {
       <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
         <div>
           <p className="tabular-nums-mono text-[11px] tracking-[0.2em] text-brass uppercase">
-            Instrument 04
+            Instrument 05
           </p>
           <h2 id="tool-terminal-heading" className="mt-1 font-display text-2xl font-bold text-fg-primary sm:text-3xl">
             Bench Terminal
@@ -166,7 +189,7 @@ export function BenchTerminal() {
             type="text"
             value={input}
             onChange={(event) => setInput(event.target.value)}
-            placeholder="Enter command (e.g. catalog, polarity, bag)..."
+            placeholder="Enter command (e.g. bestsellers, catalog, bag)..."
             autoComplete="off"
             className="min-h-10 flex-1 bg-transparent font-mono text-xs text-fg-primary placeholder:text-fg-muted focus:outline-none"
           />

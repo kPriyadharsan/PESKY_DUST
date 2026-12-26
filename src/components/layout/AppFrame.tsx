@@ -39,7 +39,7 @@ export function AppFrame({
       </a>
 
       <div
-        className="pd-frame-surface relative flex h-full min-h-0 flex-col overflow-hidden overscroll-none transition-[background,color] duration-[650ms] ease-[var(--pd-ease-backdrop)]"
+        className="pd-frame-surface relative flex h-full min-h-0 flex-col overflow-hidden overscroll-none transition-[background,color] duration-[360ms] ease-[var(--pd-ease-backdrop)]"
         style={customBackdropStyle}
       >
         <CrosshairTicks />

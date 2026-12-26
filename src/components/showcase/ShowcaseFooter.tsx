@@ -8,6 +8,7 @@ interface ShowcaseFooterProps {
   activeEntry: ShowcaseEntry;
   currentOneBased: number;
   totalSkus: number;
+  isBestSeller?: boolean;
   onPrev: () => void;
   onNext: () => void;
   onReplayIntro?: () => void;
@@ -17,6 +18,7 @@ export function ShowcaseFooter({
   activeEntry,
   currentOneBased,
   totalSkus,
+  isBestSeller = false,
   onPrev,
   onNext,
   onReplayIntro,
@@ -36,17 +38,22 @@ export function ShowcaseFooter({
             exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
             transition={
               prefersReducedMotion
-                ? { duration: 0.08 }
-                : { duration: 0.22, ease: [0.22, 1, 0.36, 1] }
+                ? { duration: 0.06 }
+                : { duration: 0.14, ease: [0.22, 1, 0.36, 1] }
             }
           >
-            <p className="tabular-nums-mono text-[11px] tracking-[0.2em] text-fg-muted uppercase">
+            <p className="tabular-nums-mono flex flex-wrap items-center gap-x-2 text-[11px] tracking-[0.2em] text-fg-muted uppercase">
               <span className="md:hidden">
-                {formatCounter(currentOneBased, totalSkus)} ·{' '}
+                {formatCounter(currentOneBased, totalSkus)} ·
               </span>
               <span>{family.overline}</span>
-              <span aria-hidden="true"> · </span>
+              <span aria-hidden="true">·</span>
               <span>{formatUsd(variant.priceCents)}</span>
+              {isBestSeller && (
+                <span className="rounded-pill border border-brass/50 bg-brass/15 px-2 py-0.5 text-[9px] font-semibold tracking-[0.16em] text-brass">
+                  Best Seller
+                </span>
+              )}
             </p>
 
             <h2 className="mt-1 font-display text-2xl leading-[0.96] font-bold tracking-[-0.02em] text-fg-primary uppercase sm:text-3xl md:text-4xl">

@@ -22,6 +22,11 @@ const FilmsRoute = lazy(async () => {
   return { default: mod.FilmsRoute };
 });
 
+const AdminRoute = lazy(async () => {
+  const mod = await import('./AdminRoute.tsx');
+  return { default: mod.AdminRoute };
+});
+
 function RouteLoadingFallback({ label }: { label: string }) {
   return (
     <main
@@ -78,6 +83,14 @@ export const appRoutes: RouteObject[] = [
       {
         path: '/contact',
         element: <ContactRoute />,
+      },
+      {
+        path: '/admin',
+        element: (
+          <Suspense fallback={<RouteLoadingFallback label="Studio Admin CMS" />}>
+            <AdminRoute />
+          </Suspense>
+        ),
       },
       {
         path: '*',

@@ -99,3 +99,29 @@
   - Vite emits an informational Rollup/Rolldown hint that main JS chunk (`index-*.js`) is ~529 kB minified (`166.99 kB` gzip) largely because `motion/react` + React 19.3 + React Router 8 load eagerly; all editorial/lab/films routes are lazy-split.
   - One non-failing React `AnimatePresence` `act(...)` warning logs in Vitest on `/films` during state transition tests (zero runtime impact in browser).
   - Lighthouse CLI audit was not run as Lighthouse is not installed in the workspace; no scores are fabricated.
+
+
+---
+
+## Post-M6 Upgrade — Reference-Faithful Section Recreations, Faster Showcase & Demo Admin CMS (`COMPLETED`, uncommitted)
+
+- **Reference Inspection (REA MCP)**:
+  - Re-checked live Chrome target (`ev_9c41529b06b35fcfbcfc0ddb87fb8ff2ffdf79aabae841e48149af1a2469ab81`) and captured settled reference `/motion-pictures` VHS shelf (`ev_44611cac8d87be7ed44cad052141e741eb198d8fbe4dc2aff950fb8e7451b445`). Zero reference logos, photographs, copy, or source code were copied.
+- **Implemented Upgrades**:
+  - **CMS Store (`src/state/cmsStore.tsx`, `src/data/siteDefaults.ts`)**: Shared local-only store (`pd_cms_v1`) wired live across Showcase, PDP, Navbar, Bestsellers, About, Films, Contact, and Cart (`isDisplayableImagePath` accepts bundled WebP + custom image URLs/paths).
+  - **Morphing Glass Navbar (`FloatingHeader.tsx`, `MenuLevels.tsx`)**: Frosted translucent glass card with warm inner directional sheen, morphing `3×3` dot-grid → `X` trigger, `Collection` + `2×2` centered-icon tiles (`Bestsellers`, `Motion Pictures`, `About us`, `Contact`), 3-col category drill-down, live counts from `useCms()`, and discreet `Admin` link.
+  - **Faster Showcase (`ShowcaseStage.tsx`, `PerspectiveTrack.tsx`, `ShowcaseFooter.tsx`, `AppFrame.tsx`)**: Lowered wheel threshold (`28`), cooldown (`135ms`), stale-delta reset (`120ms`), snappier spring (`stiffness: 440, damping: 36, mass: 0.62`), faster backdrop crossfade (`360ms`), ignored `deltaX`, and added `Best Seller` micro-badge.
+  - **Bestsellers / Lab (`/lab`)**: Warm espresso backdrop (`"Under analysis."`), original beige CRT `RetroWorkstation.tsx` SVG with blinking amber power LED booting into `01 Best Sellers` (`BestSellersPanel.tsx`), `02 Contrast`, `03 Patina`, `04 Signal`, and `05 Terminal` (added `bestsellers` command).
+  - **Motion Pictures (`/films`)**: Dark walnut `VhsShelf.tsx` of vertical VHS cassettes with blank `"ARCHIVE"` reserve spines framing live playable feature tapes; clicking any tape opens `SlideReelViewer` (`Back to Shelf` / `Esc`); viewport-height-clamped (`min(..., dvh)`) so the full shelf and description fit cleanly inside `1280×680`.
+  - **About Us (`/about`)**: Dark sepia perforated 35mm contact sheet (`PESKY 400`, sprocket rails, animated coral marker bracket `#E06D53`); clicking any frame opens `SpecimenPlate` (`Strip` / `Esc`).
+  - **Contact (`/contact`)**: Deep midnight navy radial gradient (`#0F2250` → `#040814`), centered white headline + bright cobalt italic local-clock greeting (zero IP geolocation), 3 outlined intent pills (`Submit an idea`, `Say hi`, `Report a problem`), secondary pills (`@peskydust.objects`, `Demo Notice`), live `useCms()`.
+  - **Demo Admin CMS (`/admin`, lazy-loaded `AdminRoute.tsx`)**: Modular 6-tab editor (`AdminProductsTab`, `AdminBestSellersTab`, `AdminAboutTab`, `AdminFilmsTab`, `AdminSiteTab`, `AdminBackupTab`) inside the locked `100dvh` bezel with `.pd-admin-scroll` inner panes and honest **"Demo Only · Local Storage · No Auth"** disclosure.
+- **Automated Verification**:
+  - `npm run typecheck`: **0 errors** (`exactOptionalPropertyTypes` clean).
+  - `npm run test:run`: **9/9 test files, 27/27 tests passed** (includes new `src/test/admin.test.tsx`).
+  - `npm run build`: **clean** (`dist/` built in `~1.10s`, lazy chunk `AdminRoute` `11.15 kB` gzip).
+- **REA MCP Multi-Viewport Verification (Local Vite Dev Server `http://localhost:5173/`, Chromium `159.0.8154.113`)**:
+  - Desktop `1440×900` (`ev_68894069b9cc28cafb2b7201d9410bd2c27a276e717ea5b02d9ad7b69545cce5`): `26/26` steps completed, `131/131` HTTP 2xx, `0` failed requests, `0` page errors (`/shop`, morphing menu, `/lab` workstation + ledger, `/films` VHS shelf + player, `/about` 35mm strip + plate reader, `/contact`, `/admin` Products & Brand/Contact).
+  - Mobile `390×844` (`ev_0120f2b20c8c30f24a6d386c07a12d34cd81f24a290b95ee85ceb526f7b88b6b`): `18/18` steps completed, `123/123` HTTP 2xx, `0` page errors.
+  - Mobile `390×844` Post-Polish (`ev_214fc3a3e9baefcd3a32e25d3efa84f482f75bef493242bbe5b1a47cf6d49d8b`): verified single-line `01 PESKY 400` contact-sheet headers and compact mobile `/admin` picker (`max-h-40`).
+  - Laptop `1280×680` (`ev_26dd5f8c615815ce15b658e5f7ebda5394d2960fa64935ab525a1f42fbc39f14` & `/films` height fix re-check `ev_706e75fe2ec1fc2905be2e66054c0ac3c82c389fb31f524abf2c54d6141c9ebe`): all pages fit inside `1280×680` with zero browser scrollbars and full visibility of the VHS shelf caption.

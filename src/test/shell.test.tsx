@@ -12,7 +12,7 @@ describe('PESKY DUST shared shell, 3-level menu, and demo cart', () => {
     window.sessionStorage.clear();
   });
 
-  it('drills through the 3-level command menu, navigates to a product family, and closes on Escape', async () => {
+  it('drills through the 3-level command menu, checks upgraded labels, navigates to a product family, and closes on Escape', async () => {
     const router = createMemoryRouter(appRoutes, { initialEntries: ['/'] });
     render(<App router={router} />);
 
@@ -21,6 +21,11 @@ describe('PESKY DUST shared shell, 3-level menu, and demo cart', () => {
 
     const nav = screen.getByRole('navigation', { name: /primary navigation/i });
     expect(nav).toBeInTheDocument();
+    expect(within(nav).getByRole('link', { name: /bestsellers/i })).toBeInTheDocument();
+    expect(within(nav).getByRole('link', { name: /motion pictures/i })).toBeInTheDocument();
+    expect(within(nav).getByRole('link', { name: /about us/i })).toBeInTheDocument();
+    expect(within(nav).getByRole('link', { name: /contact/i })).toBeInTheDocument();
+    expect(within(nav).getByRole('link', { name: /admin/i })).toBeInTheDocument();
 
     fireEvent.keyDown(document, { key: 'Escape' });
     await waitFor(() => {

@@ -61,6 +61,25 @@
   font-variant-numeric: tabular-nums;
 }
 
+.pd-admin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+
+.pd-admin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.pd-admin-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+}
+
+.pd-admin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
 .pd-frame-shell {
   height: 100dvh;
   padding: var(--pd-frame-pad);

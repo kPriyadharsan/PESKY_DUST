@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router';
 import { getVariantBySku } from '../../data/selectors.ts';
 import { useCart } from '../../state/cartStore.tsx';
+import { useCms } from '../../state/cmsStore.tsx';
 import { useUi } from '../../state/uiStore.tsx';
 import { AmbientNoticePill } from './AmbientNoticePill.tsx';
 import { AppFrame } from './AppFrame.tsx';
@@ -14,6 +15,7 @@ export function AppShell() {
   const location = useLocation();
   const { shellTheme, isMenuOpen, closeOverlays } = useUi();
   const { lastAddedSku, totalQuantity } = useCart();
+  const { products } = useCms();
 
   useEffect(() => {
     if (isMenuOpen) {
@@ -23,7 +25,7 @@ export function AppShell() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.pathname, location.search]);
 
-  const lastAddedInfo = lastAddedSku ? getVariantBySku(lastAddedSku) : undefined;
+  const lastAddedInfo = lastAddedSku ? getVariantBySku(lastAddedSku, products) : undefined;
 
   return (
     <AppFrame

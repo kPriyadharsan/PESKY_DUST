@@ -207,7 +207,7 @@ export function AcousticBench() {
       <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
         <div>
           <p className="tabular-nums-mono text-[11px] tracking-[0.2em] text-brass uppercase">
-            Instrument 03
+            Instrument 04
           </p>
           <h2 id="tool-acoustic-heading" className="mt-1 font-display text-2xl font-bold text-fg-primary sm:text-3xl">
             Acoustic Bench

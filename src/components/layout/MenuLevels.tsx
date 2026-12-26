@@ -1,24 +1,24 @@
 import {
   ArrowLeft,
   ChevronRight,
-  Cpu,
   Film,
-  Layers,
+  Info,
   Mail,
   ShieldCheck,
+  SlidersHorizontal,
+  Star,
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Link } from 'react-router';
-import {
-  getAllCategories,
-  getAllFamilies,
-  getAllShowcaseEntries,
-  getCategoryById,
-  getFamiliesByCategory,
-} from '../../data/selectors.ts';
-import { BRAND } from '../../lib/brand.ts';
+import { getFamiliesByCategory, getCategoryById } from '../../data/selectors.ts';
 import { formatUsd } from '../../lib/format.ts';
+import { useCms } from '../../state/cmsStore.tsx';
 import { useUi } from '../../state/uiStore.tsx';
+
+const GLASS_TILE_STYLE = {
+  background:
+    'radial-gradient(circle at 22% 18%, rgba(212, 168, 128, 0.16) 0%, rgba(255, 255, 255, 0.06) 52%, rgba(0, 0, 0, 0.12) 100%)',
+};
 
 export function MenuLevels() {
   const {
@@ -33,29 +33,38 @@ export function MenuLevels() {
     openDemoNotice,
   } = useUi();
 
-  const categories = getAllCategories();
-  const totalFamilies = getAllFamilies().length;
-  const totalSkus = getAllShowcaseEntries().length;
-  const activeCatDef = getCategoryById(menuCategory);
-  const categoryFamilies = getFamiliesByCategory(menuCategory);
+  const { brand, categories, products, bestSellerSkus } = useCms();
+  const totalFamilies = products.length;
+  const totalSkus = products.reduce((sum, family) => sum + family.variants.length, 0);
+  const activeCatDef = categories.find((cat) => cat.id === menuCategory) ?? getCategoryById(menuCategory);
+  const categoryFamilies = getFamiliesByCategory(menuCategory, products);
 
   const slideVariants = {
     initial: (direction: number) => ({
       opacity: 0,
-      x: direction * 14,
+      x: direction * 20,
+      scale: 0.985,
     }),
     animate: {
       opacity: 1,
       x: 0,
+      scale: 1,
     },
     exit: (direction: number) => ({
       opacity: 0,
-      x: direction * -14,
+      x: direction * -20,
+      scale: 0.985,
     }),
   };
 
+  const itemReveal = (delay: number) => ({
+    initial: { opacity: 0, y: 6 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.2, delay, ease: [0.22, 1, 0.36, 1] as const },
+  });
+
   return (
-    <div className="border-t border-[var(--border-hairline)] px-3 pt-3 pb-3.5">
+    <div className="px-3 pt-1.5 pb-3.5">
       <AnimatePresence mode="wait" initial={false} custom={menuDirection}>
         {menuLevel === 'main' && (
           <motion.div
@@ -65,63 +74,89 @@ export function MenuLevels() {
             initial="initial"
             animate="animate"
             exit="exit"
-            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.19, ease: [0.22, 1, 0.36, 1] }}
             className="space-y-2.5"
           >
-            <button
+            <motion.button
               type="button"
               onClick={goToMenuCollection}
-              className="group flex min-h-14 w-full items-center justify-between rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-glass)] px-4 py-3 text-left transition-colors hover:border-[var(--fg-primary)]"
+              style={GLASS_TILE_STYLE}
+              {...itemReveal(0.02)}
+              className="group flex min-h-14 w-full items-center justify-between rounded-[22px] border border-white/15 px-5 py-3 text-left transition-all duration-200 hover:scale-[1.01] hover:border-white/35"
             >
               <div>
-                <div className="font-display text-sm font-semibold tracking-[0.06em] text-fg-primary uppercase">
+                <div className="font-display text-[15px] font-semibold text-fg-primary">
                   Collection
                 </div>
-                <div className="tabular-nums-mono mt-0.5 text-[11px] text-fg-muted">
+                <div className="tabular-nums-mono mt-0.5 text-[10px] text-fg-secondary">
                   {totalFamilies} product families · {totalSkus} editions
                 </div>
               </div>
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-hairline)] text-fg-secondary transition-transform group-hover:translate-x-0.5 group-hover:text-fg-primary">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-white/10 text-fg-primary transition-transform duration-200 group-hover:translate-x-0.5">
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />
               </span>
-            </button>
+            </motion.button>
 
-            <div className="grid grid-cols-2 gap-2">
-              <Link
-                to="/lab"
-                onClick={closeOverlays}
-                className="flex min-h-[76px] flex-col justify-between rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-glass)] p-3.5 transition-colors hover:border-[var(--fg-primary)]"
-              >
-                <Cpu className="h-4 w-4 text-fg-secondary" aria-hidden="true" />
-                <span className="text-xs font-medium text-fg-primary">Studio Lab</span>
-              </Link>
+            <div className="grid grid-cols-2 gap-2.5">
+              <motion.div {...itemReveal(0.05)}>
+                <Link
+                  to="/lab"
+                  onClick={closeOverlays}
+                  style={GLASS_TILE_STYLE}
+                  className="group flex min-h-[82px] flex-col items-center justify-center gap-1.5 rounded-[22px] border border-white/15 p-3 text-center transition-all duration-200 hover:scale-[1.015] hover:border-white/35"
+                >
+                  <Star className="h-4 w-4 text-fg-primary transition-transform group-hover:scale-110" aria-hidden="true" />
+                  <span className="text-xs font-medium text-fg-primary">Bestsellers</span>
+                  <span className="tabular-nums-mono text-[9px] tracking-[0.12em] text-fg-muted uppercase">
+                    {bestSellerSkus.length} ranked · Lab
+                  </span>
+                </Link>
+              </motion.div>
 
-              <Link
-                to="/films"
-                onClick={closeOverlays}
-                className="flex min-h-[76px] flex-col justify-between rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-glass)] p-3.5 transition-colors hover:border-[var(--fg-primary)]"
-              >
-                <Film className="h-4 w-4 text-fg-secondary" aria-hidden="true" />
-                <span className="text-xs font-medium text-fg-primary">Motion Archive</span>
-              </Link>
+              <motion.div {...itemReveal(0.075)}>
+                <Link
+                  to="/films"
+                  onClick={closeOverlays}
+                  style={GLASS_TILE_STYLE}
+                  className="group flex min-h-[82px] flex-col items-center justify-center gap-1.5 rounded-[22px] border border-white/15 p-3 text-center transition-all duration-200 hover:scale-[1.015] hover:border-white/35"
+                >
+                  <Film className="h-4 w-4 text-fg-primary transition-transform group-hover:scale-110" aria-hidden="true" />
+                  <span className="text-xs font-medium text-fg-primary">Motion Pictures</span>
+                  <span className="tabular-nums-mono text-[9px] tracking-[0.12em] text-fg-muted uppercase">
+                    VHS Archive
+                  </span>
+                </Link>
+              </motion.div>
 
-              <Link
-                to="/about"
-                onClick={closeOverlays}
-                className="flex min-h-[76px] flex-col justify-between rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-glass)] p-3.5 transition-colors hover:border-[var(--fg-primary)]"
-              >
-                <Layers className="h-4 w-4 text-fg-secondary" aria-hidden="true" />
-                <span className="text-xs font-medium text-fg-primary">Material Archive</span>
-              </Link>
+              <motion.div {...itemReveal(0.1)}>
+                <Link
+                  to="/about"
+                  onClick={closeOverlays}
+                  style={GLASS_TILE_STYLE}
+                  className="group flex min-h-[82px] flex-col items-center justify-center gap-1.5 rounded-[22px] border border-white/15 p-3 text-center transition-all duration-200 hover:scale-[1.015] hover:border-white/35"
+                >
+                  <Info className="h-4 w-4 text-fg-primary transition-transform group-hover:scale-110" aria-hidden="true" />
+                  <span className="text-xs font-medium text-fg-primary">About us</span>
+                  <span className="tabular-nums-mono text-[9px] tracking-[0.12em] text-fg-muted uppercase">
+                    35mm Story
+                  </span>
+                </Link>
+              </motion.div>
 
-              <Link
-                to="/contact"
-                onClick={closeOverlays}
-                className="flex min-h-[76px] flex-col justify-between rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-glass)] p-3.5 transition-colors hover:border-[var(--fg-primary)]"
-              >
-                <Mail className="h-4 w-4 text-fg-secondary" aria-hidden="true" />
-                <span className="text-xs font-medium text-fg-primary">Studio Desk</span>
-              </Link>
+              <motion.div {...itemReveal(0.125)}>
+                <Link
+                  to="/contact"
+                  onClick={closeOverlays}
+                  style={GLASS_TILE_STYLE}
+                  className="group flex min-h-[82px] flex-col items-center justify-center gap-1.5 rounded-[22px] border border-white/15 p-3 text-center transition-all duration-200 hover:scale-[1.015] hover:border-white/35"
+                >
+                  <Mail className="h-4 w-4 text-fg-primary transition-transform group-hover:scale-110" aria-hidden="true" />
+                  <span className="text-xs font-medium text-fg-primary">Contact</span>
+                  <span className="tabular-nums-mono text-[9px] tracking-[0.12em] text-fg-muted uppercase">
+                    Studio Desk
+                  </span>
+                </Link>
+              </motion.div>
             </div>
           </motion.div>
         )}
@@ -134,21 +169,24 @@ export function MenuLevels() {
             initial="initial"
             animate="animate"
             exit="exit"
-            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.19, ease: [0.22, 1, 0.36, 1] }}
             className="space-y-2.5"
           >
             <button
               type="button"
               onClick={goBackMenuLevel}
               aria-label="Back to main menu"
-              className="flex min-h-11 w-full items-center gap-2.5 rounded-xl border border-[var(--border-hairline)] px-3.5 text-xs font-medium text-fg-secondary transition-colors hover:border-[var(--fg-primary)] hover:text-fg-primary"
+              style={GLASS_TILE_STYLE}
+              className="flex min-h-11 w-full items-center gap-3 rounded-[20px] border border-white/15 px-3.5 text-xs font-medium text-fg-primary transition-colors hover:border-white/35"
             >
-              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white/15">
+                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+              </span>
               <span>Back</span>
             </button>
 
-            <div className="pt-1">
-              <div className="tabular-nums-mono px-1 text-[10px] tracking-[0.2em] text-fg-muted uppercase">
+            <div className="pt-0.5">
+              <div className="tabular-nums-mono px-2 text-[10px] tracking-[0.2em] text-fg-muted uppercase">
                 Overview
               </div>
               <Link
@@ -157,21 +195,24 @@ export function MenuLevels() {
                   setActiveCategory('all');
                   closeOverlays();
                 }}
-                className="mt-1.5 flex min-h-12 items-center justify-between rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-glass)] px-4 py-2.5 transition-colors hover:border-[var(--fg-primary)]"
+                style={GLASS_TILE_STYLE}
+                className="group mt-1.5 flex min-h-13 items-center justify-between rounded-[22px] border border-white/15 px-4 py-2.5 transition-all hover:border-white/35"
               >
                 <div>
                   <div className="text-sm font-semibold text-fg-primary">View All Collection</div>
-                  <div className="tabular-nums-mono text-[11px] text-fg-muted">
+                  <div className="tabular-nums-mono text-[10px] text-fg-secondary">
                     {totalFamilies} families · {totalSkus} SKUs
                   </div>
                 </div>
-                <ChevronRight className="h-4 w-4 text-fg-secondary" aria-hidden="true" />
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white/15 text-fg-primary transition-transform group-hover:translate-x-0.5">
+                  <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </span>
               </Link>
             </div>
 
-            <div className="pt-1">
-              <div className="tabular-nums-mono px-1 text-[10px] tracking-[0.2em] text-fg-muted uppercase">
-                Categories
+            <div className="pt-0.5">
+              <div className="tabular-nums-mono px-2 text-[10px] tracking-[0.2em] text-fg-muted uppercase">
+                Products
               </div>
               <div className="mt-1.5 grid grid-cols-1 gap-2 sm:grid-cols-3">
                 {categories.map((category) => (
@@ -179,8 +220,12 @@ export function MenuLevels() {
                     key={category.id}
                     type="button"
                     onClick={() => goToMenuCategory(category.id)}
-                    className="flex min-h-[72px] flex-col items-start justify-between rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-glass)] p-3 text-left transition-colors hover:border-[var(--fg-primary)]"
+                    style={GLASS_TILE_STYLE}
+                    className="group flex min-h-[82px] flex-col items-center justify-center gap-1.5 rounded-[22px] border border-white/15 p-3 text-center transition-all hover:scale-[1.02] hover:border-white/35"
                   >
+                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white/15 text-fg-primary transition-transform group-hover:translate-x-0.5">
+                      <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </span>
                     <span className="text-xs font-semibold text-fg-primary">
                       {category.shortLabel}
                     </span>
@@ -202,15 +247,16 @@ export function MenuLevels() {
             initial="initial"
             animate="animate"
             exit="exit"
-            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="space-y-2.5"
+            transition={{ duration: 0.19, ease: [0.22, 1, 0.36, 1] }}
+            className="space-y-2"
           >
             <div className="flex items-center justify-between gap-2">
               <button
                 type="button"
                 onClick={goBackMenuLevel}
                 aria-label="Back to collection categories"
-                className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[var(--border-hairline)] px-3.5 text-xs font-medium text-fg-secondary transition-colors hover:border-[var(--fg-primary)] hover:text-fg-primary"
+                style={GLASS_TILE_STYLE}
+                className="inline-flex min-h-10 items-center gap-2 rounded-[18px] border border-white/15 px-3 text-xs font-medium text-fg-primary transition-colors hover:border-white/35"
               >
                 <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Categories</span>
@@ -222,7 +268,7 @@ export function MenuLevels() {
                   setActiveCategory(activeCatDef.id);
                   closeOverlays();
                 }}
-                className="tabular-nums-mono inline-flex min-h-11 items-center rounded-xl border border-[var(--border-hairline)] px-3 text-[11px] tracking-[0.1em] text-fg-secondary uppercase transition-colors hover:border-[var(--fg-primary)] hover:text-fg-primary"
+                className="tabular-nums-mono inline-flex min-h-10 items-center rounded-[18px] border border-white/15 bg-white/10 px-3 text-[10px] tracking-[0.1em] text-fg-primary uppercase transition-colors hover:border-white/35"
               >
                 Filter {activeCatDef.shortLabel} ({activeCatDef.skuCount})
               </Link>
@@ -237,7 +283,7 @@ export function MenuLevels() {
               </span>
             </div>
 
-            <ul className="space-y-1.5">
+            <ul className="max-h-60 space-y-1.5 overflow-y-auto pr-0.5">
               {categoryFamilies.map((family) => {
                 const leadVariant = family.variants[0];
                 const editionCount = family.variants.length;
@@ -246,13 +292,14 @@ export function MenuLevels() {
                     <Link
                       to={`/shop/${family.slug}`}
                       onClick={closeOverlays}
-                      className="flex min-h-12 items-center justify-between gap-3 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-glass)] px-3.5 py-2.5 transition-colors hover:border-[var(--fg-primary)]"
+                      style={GLASS_TILE_STYLE}
+                      className="flex min-h-12 items-center justify-between gap-3 rounded-[16px] border border-white/15 px-3.5 py-2 transition-colors hover:border-white/35"
                     >
                       <div className="min-w-0">
                         <div className="truncate text-sm font-medium text-fg-primary">
                           {family.name}
                         </div>
-                        <div className="mt-0.5 flex items-center gap-2 text-[11px] text-fg-muted">
+                        <div className="mt-0.5 flex items-center gap-2 text-[10px] text-fg-muted">
                           <span className="tabular-nums-mono">
                             {editionCount} {editionCount === 1 ? 'edition' : 'editions'}
                           </span>
@@ -286,16 +333,26 @@ export function MenuLevels() {
         )}
       </AnimatePresence>
 
-      <div className="mt-3 flex items-center justify-between border-t border-[var(--border-hairline)] px-1 pt-2.5 text-[11px] text-fg-muted">
-        <span>© 2026 {BRAND.name} · Demo</span>
-        <button
-          type="button"
-          onClick={openDemoNotice}
-          className="inline-flex min-h-8 items-center gap-1.5 rounded-pill px-2 text-[11px] text-fg-secondary underline-offset-4 transition-colors hover:text-fg-primary hover:underline"
-        >
-          <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Project notice</span>
-        </button>
+      <div className="mt-3 flex items-center justify-between gap-2 px-1 pt-2 text-[11px] text-fg-secondary">
+        <span>© 2026 {brand.name}</span>
+        <div className="flex items-center gap-1">
+          <Link
+            to="/admin"
+            onClick={closeOverlays}
+            className="inline-flex min-h-8 items-center gap-1.5 rounded-pill px-2.5 text-[11px] font-medium text-fg-primary transition-colors hover:bg-white/10"
+          >
+            <SlidersHorizontal className="h-3 w-3 text-brass" aria-hidden="true" />
+            <span>Admin</span>
+          </Link>
+          <button
+            type="button"
+            onClick={openDemoNotice}
+            className="inline-flex min-h-8 items-center gap-1 rounded-pill px-2 text-[11px] text-fg-secondary underline-offset-4 transition-colors hover:text-fg-primary hover:underline"
+          >
+            <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="hidden sm:inline">Demo notice</span>
+          </button>
+        </div>
       </div>
     </div>
   );
