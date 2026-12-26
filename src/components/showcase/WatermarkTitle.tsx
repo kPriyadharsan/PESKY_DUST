@@ -19,7 +19,7 @@ export function WatermarkTitle({ text }: WatermarkTitleProps) {
           animate={{ opacity: 1, y: 0 }}
           exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
           transition={
-            prefersReducedMotion ? { duration: 0.1 } : { duration: 0.32, ease: [0.22, 1, 0.36, 1] }
+            prefersReducedMotion ? { duration: 0.1 } : { duration: 0.56, ease: [0.45, 0, 0.25, 1] }
           }
           className="text-center font-display text-[clamp(3.25rem,14.5vw,12.75rem)] leading-[0.86] font-bold tracking-[-0.03em] whitespace-nowrap text-[var(--watermark-color)] uppercase"
         >

@@ -125,3 +125,28 @@
   - Mobile `390×844` (`ev_0120f2b20c8c30f24a6d386c07a12d34cd81f24a290b95ee85ceb526f7b88b6b`): `18/18` steps completed, `123/123` HTTP 2xx, `0` page errors.
   - Mobile `390×844` Post-Polish (`ev_214fc3a3e9baefcd3a32e25d3efa84f482f75bef493242bbe5b1a47cf6d49d8b`): verified single-line `01 PESKY 400` contact-sheet headers and compact mobile `/admin` picker (`max-h-40`).
   - Laptop `1280×680` (`ev_26dd5f8c615815ce15b658e5f7ebda5394d2960fa64935ab525a1f42fbc39f14` & `/films` height fix re-check `ev_706e75fe2ec1fc2905be2e66054c0ac3c82c389fb31f524abf2c54d6141c9ebe`): all pages fit inside `1280×680` with zero browser scrollbars and full visibility of the VHS shelf caption.
+
+
+---
+
+## Reference-Parity Visual Pass (`COMPLETED`, uncommitted on `a5ed883`)
+
+- **Side-by-Side Gap Audit (REA MCP Reference Captures vs. Local Build)**:
+  - Compared against existing settled reference screenshots (`01_loaded_initial.png`, `s1_3_wait_menu.png`, `s1_5_wait_shop_menu.png`, `bestseller_1440.png`, `ref_mp_settled.png`, `s4_3_about_mid_wait.png`, `s4b_1_contact_settled.png`, `s4b_5_pdp_settled.png`) and live Chrome target `ev_9c41529b06b35fcfbcfc0ddb87fb8ff2ffdf79aabae841e48149af1a2469ab81`.
+- **Refinements Applied (100% original PESKY DUST brand, copy, assets, and SVG artwork)**:
+  - `src/styles/tokens.css`: Sculptural rounded outer bezel (`24px` mobile / `30px` tablet / `36px` desktop) and softer translucent light-polarity glass variables.
+  - `src/components/layout/FloatingHeader.tsx` & `MenuLevels.tsx`: Translucent frosted glass header pill blending with page backdrops, warm amber-peach iridescent radial top sheen on inner tiles, `Collection` + `2×2` centered-icon tiles, and 3-column rounded category drill-down.
+  - `src/routes/HomeRoute.tsx` & `src/components/intro/HorizonIntro.tsx`: Full-bleed atmospheric mineral-sky mist canvas with ambient drifting gradients, hairline drafting triangulation web, floating wordmark, and pulsing `Enter Showcase` cue (`Skip Intro` preserved).
+  - `src/routes/LabRoute.tsx`, `src/components/lab/LabHero.tsx` & `RetroWorkstation.tsx`: Centered massive `"Under analysis."` headline above a larger 3/4 isometric shaded beige CRT workstation (`PD-LAB`, cooling vents, sticky note, floppy diskette, curved mouse cable, individual keycaps, pulsing amber LED power button), transitioning cleanly into the 5-module workbench (`← Console`, `01`–`05`).
+  - `src/routes/FilmsRoute.tsx` & `src/components/films/VhsShelf.tsx`: Full-bleed edge-to-edge matte-black VHS cassette shelf with pastel rainbow bands, `BLANK` reserve spines fading into darkroom side vignettes, and 3 centered playable `PESKY DUST` tapes with navy vertical italic ink titles.
+  - `src/components/about/SpecimenBinder.tsx`: Full-bleed 3-row perforated dark-sepia 35mm contact sheet (`PESKY 400`, sprocket rails, numbered proof frames, outer darkroom vignette, animated hand-drawn coral marker outline `#E06D53` reading `Our story`).
+  - `src/components/pdp/ProductDetailView.tsx`: Desktop (`lg+`) inline header plane aligning `< Back` / `Overview` / `Details`, centered floating navbar, and swatch dots horizontally (safe `pt-20` clearance on tablet & mobile).
+  - `src/routes/ContactRoute.tsx`: Subtle eyebrow fade and glowing cobalt italic local-clock greeting.
+- **Verification**:
+  - `npm run typecheck`: **0 errors**.
+  - `npm run test:run`: **9/9 test files, 27/27 tests passed**.
+  - `npm run build`: Clean in `1.13s` (`dist/`).
+  - **REA MCP Captures (`http://localhost:5173/`, Chromium `159.0.8154.113`, `0` page errors, `0` failed requests)**:
+    - Desktop `1440×900` Intro + Frosted Menu + Collection + Shop: `ev_a77851f300ab2336c88315691acb0d149a8ea2e0c6c587bff9eddbba0a9a3162` (`91/91` HTTP 2xx)
+    - Desktop `1440×900` PDP + Lab + VHS Shelf + 35mm Contact Sheet + Contact: `ev_09ac4efafdc1b8ec22f8fe73c4e565835a3b7219e154b394eb64d79e3f37bfc2` (`15/15` steps, `107/107` HTTP 2xx)
+    - Mobile `390×844` Intro + Lab + VHS Shelf + 35mm Contact Sheet: `ev_9996fec8fa08d58922dc52fc097ed7543312ef3f8cea6ddc2c52cbab59b6bc11` (`11/11` steps, `0` errors)

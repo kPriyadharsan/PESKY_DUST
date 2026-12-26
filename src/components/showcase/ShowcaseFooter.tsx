@@ -38,8 +38,8 @@ export function ShowcaseFooter({
             exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
             transition={
               prefersReducedMotion
-                ? { duration: 0.06 }
-                : { duration: 0.14, ease: [0.22, 1, 0.36, 1] }
+                ? { duration: 0.08 }
+                : { duration: 0.32, ease: [0.45, 0, 0.25, 1] }
             }
           >
             <p className="tabular-nums-mono flex flex-wrap items-center gap-x-2 text-[11px] tracking-[0.2em] text-fg-muted uppercase">

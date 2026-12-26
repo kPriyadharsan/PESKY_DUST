@@ -1,4 +1,5 @@
-import type { CSSProperties, ReactNode } from 'react';
+import type { ReactNode } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import type { ThemePolarity } from '../../data/types.ts';
 import type { FrameMode } from '../../state/uiStore.tsx';
 import { CrosshairTicks } from '../ui/CrosshairTicks.tsx';
@@ -18,12 +19,18 @@ export function AppFrame({
   bgEdge,
   children,
 }: AppFrameProps) {
-  const customBackdropStyle: CSSProperties | undefined =
+  const prefersReducedMotion = useReducedMotion();
+
+  const resolvedGradient =
     bgCenter && bgEdge
-      ? {
-          background: `radial-gradient(circle at 50% 38%, ${bgCenter} 0%, ${bgEdge} 78%)`,
-        }
-      : undefined;
+      ? `radial-gradient(circle at 50% 38%, ${bgCenter} 0%, ${bgEdge} 78%)`
+      : polarity === 'light'
+        ? 'var(--pd-gradient-light)'
+        : 'var(--pd-gradient-dark)';
+
+  const baseColor = bgEdge ?? (polarity === 'light' ? '#dad3c5' : '#14161a');
+  const fadeDuration = prefersReducedMotion ? 0.08 : 0.92;
+  const velvetEase: [number, number, number, number] = [0.45, 0, 0.25, 1];
 
   return (
     <div
@@ -39,9 +46,32 @@ export function AppFrame({
       </a>
 
       <div
-        className="pd-frame-surface relative flex h-full min-h-0 flex-col overflow-hidden overscroll-none transition-[background,color] duration-[360ms] ease-[var(--pd-ease-backdrop)]"
-        style={customBackdropStyle}
+        className="pd-frame-surface relative isolate flex h-full min-h-0 flex-col overflow-hidden overscroll-none"
+        style={{
+          backgroundColor: baseColor,
+          transition: prefersReducedMotion
+            ? 'none'
+            : 'background-color 920ms cubic-bezier(0.45, 0, 0.25, 1), color 620ms cubic-bezier(0.45, 0, 0.25, 1)',
+        }}
       >
+        {/* GPU-composited radial backdrop cross-fade layers (native CSS cannot interpolate radial-gradient) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-[-1] overflow-hidden"
+        >
+          <AnimatePresence mode="sync" initial={false}>
+            <motion.div
+              key={`${polarity}-${resolvedGradient}`}
+              initial={{ opacity: prefersReducedMotion ? 1 : 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: fadeDuration, ease: velvetEase }}
+              style={{ background: resolvedGradient }}
+              className="absolute inset-0 will-change-[opacity]"
+            />
+          </AnimatePresence>
+        </div>
+
         <CrosshairTicks />
         {children}
       </div>

@@ -92,18 +92,22 @@ export function FloatingHeader() {
         <motion.div
           ref={headerCardRef}
           layout
-          transition={{ type: 'spring', stiffness: 380, damping: 30, mass: 0.78 }}
+          transition={{ type: 'spring', stiffness: 360, damping: 32, mass: 0.8 }}
           style={{
             background: isMenuOpen
               ? isLight
-                ? 'linear-gradient(155deg, rgba(240,238,233,0.72) 0%, rgba(214,212,206,0.66) 100%)'
-                : 'linear-gradient(155deg, rgba(58,60,66,0.66) 0%, rgba(26,28,33,0.74) 100%)'
-              : undefined,
+                ? 'linear-gradient(155deg, rgba(164,174,182,0.72) 0%, rgba(140,148,158,0.68) 100%)'
+                : 'linear-gradient(155deg, rgba(64,66,72,0.62) 0%, rgba(28,30,36,0.70) 100%)'
+              : isLight
+                ? 'rgba(138,148,158,0.38)'
+                : 'rgba(26,28,34,0.42)',
+            transition:
+              'background-color 720ms cubic-bezier(0.45, 0, 0.25, 1), border-color 720ms cubic-bezier(0.45, 0, 0.25, 1), box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1)',
           }}
-          className={`pointer-events-auto mx-auto w-full border shadow-[0_18px_48px_rgba(0,0,0,0.28)] backdrop-blur-2xl transition-[border-color,background-color,box-shadow] duration-200 ${
+          className={`pointer-events-auto mx-auto w-full border shadow-[0_20px_54px_rgba(0,0,0,0.22)] backdrop-blur-[28px] ${
             isMenuOpen
-              ? 'max-w-[520px] rounded-[28px] border-[var(--border-pill)]'
-              : 'max-w-[460px] rounded-[9999px] border-[var(--border-pill)] bg-[var(--surface-pill)]'
+              ? 'max-w-[512px] rounded-[30px] border-white/25'
+              : 'max-w-[496px] rounded-[9999px] border-white/20'
           }`}
         >
           <div className="flex min-h-13 items-center justify-between gap-2 px-3 py-1">

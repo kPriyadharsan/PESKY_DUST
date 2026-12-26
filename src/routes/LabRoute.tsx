@@ -18,8 +18,8 @@ export function LabRoute() {
   useEffect(() => {
     setShellTheme({
       polarity: 'dark',
-      bgCenter: '#332117',
-      bgEdge: '#170F0B',
+      bgCenter: '#3D2719',
+      bgEdge: '#1E140E',
       frameMode: 'document',
     });
     return () => resetShellTheme();
@@ -33,7 +33,7 @@ export function LabRoute() {
   return (
     <main
       aria-label="Studio Lab"
-      className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-between gap-2 px-[var(--pd-gutter)] pt-16 pb-3 sm:gap-3 md:pt-[4.75rem] md:pb-5"
+      className="mx-auto flex min-h-0 w-full max-w-6xl flex-1 flex-col justify-between gap-2 px-[var(--pd-gutter)] pt-20 pb-4 md:pt-24 md:pb-6"
     >
       <LabHero
         activeTool={activeTool}
@@ -42,7 +42,7 @@ export function LabRoute() {
         onToggleWorkstation={() => setShowWorkstation(true)}
       />
 
-      <div className="my-auto w-full">
+      <div className="my-auto flex w-full flex-col items-center justify-center">
         <AnimatePresence mode="wait" initial={false}>
           {showWorkstation ? (
             <motion.div
@@ -53,6 +53,7 @@ export function LabRoute() {
               transition={
                 prefersReducedMotion ? { duration: 0.08 } : { duration: 0.24, ease: [0.22, 1, 0.36, 1] }
               }
+              className="flex w-full flex-col items-center"
             >
               <RetroWorkstation onPowerOn={() => handleSelectTool('rankings')} />
             </motion.div>
@@ -66,6 +67,7 @@ export function LabRoute() {
               transition={
                 prefersReducedMotion ? { duration: 0.08 } : { duration: 0.2, ease: [0.22, 1, 0.36, 1] }
               }
+              className="w-full"
             >
               {activeTool === 'rankings' && <BestSellersPanel />}
               {activeTool === 'mixer' && <ColorwayMixer />}
@@ -77,11 +79,21 @@ export function LabRoute() {
         </AnimatePresence>
       </div>
 
-      <p className="tabular-nums-mono hidden border-t border-white/10 pt-2.5 text-[10px] tracking-[0.18em] text-[#F5EFE6]/50 uppercase sm:block">
-        {showWorkstation
-          ? 'Press the power button or select modules 01–05 above to inspect live best sellers & instruments'
-          : 'Live data synced from Demo Admin · Local client-side workbench only'}
-      </p>
+      {showWorkstation ? (
+        <div className="flex flex-wrap items-center justify-center gap-2 pb-1">
+          <button
+            type="button"
+            onClick={() => handleSelectTool('rankings')}
+            className="inline-flex min-h-10 items-center gap-2 rounded-pill border border-white/12 bg-black/30 px-5 text-xs font-medium text-[#F5EFE6]/85 backdrop-blur-md transition-colors hover:border-[#F59247] hover:text-white"
+          >
+            <span>Press the power button, or open modules.</span>
+          </button>
+        </div>
+      ) : (
+        <p className="tabular-nums-mono hidden border-t border-white/10 pt-2.5 text-[10px] tracking-[0.18em] text-[#F5EFE6]/50 uppercase sm:block">
+          Live data synced from Demo Admin · Local client-side workbench only
+        </p>
+      )}
     </main>
   );
 }

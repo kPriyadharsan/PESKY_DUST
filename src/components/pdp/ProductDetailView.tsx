@@ -100,10 +100,10 @@ export function ProductDetailView({ slug }: ProductDetailViewProps) {
   return (
     <main
       aria-label={`${family.name}, ${variant.editionLabel} Edition`}
-      className="flex min-h-0 flex-1 flex-col justify-between px-[var(--pd-gutter)] pt-16 pb-3 md:pt-[4.75rem] md:pb-4"
+      className="flex min-h-0 flex-1 flex-col justify-between px-[var(--pd-gutter)] pt-20 pb-3 lg:pt-7 lg:pb-5"
     >
-      {/* Top control bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2">
+      {/* Top control bar sharing the horizontal header plane on desktop (lg+) with safe clearance on tablet/mobile */}
+      <div className="relative z-20 flex flex-wrap items-center justify-between gap-2 lg:pointer-events-none lg:[&_a]:pointer-events-auto lg:[&_button]:pointer-events-auto">
         <PdpHeaderPills activeMode={panelMode} onSelectMode={setPanelMode} />
         <SwatchDots
           variants={family.variants}

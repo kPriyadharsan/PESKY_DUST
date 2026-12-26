@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { createMemoryRouter } from 'react-router';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { App } from '../App.tsx';
@@ -39,7 +39,9 @@ describe('PESKY DUST upgraded editorial, bestsellers lab, VHS archive, and conta
 
     // Return to 35mm contact strip view
     fireEvent.click(screen.getByRole('button', { name: /strip/i }));
-    expect(screen.queryByRole('button', { name: /strip/i })).not.toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.queryByRole('button', { name: /strip/i })).not.toBeInTheDocument();
+    });
   });
 
   it('boots the retro workstation into Best Sellers Ledger and operates all 5 lab tabs on /lab', async () => {

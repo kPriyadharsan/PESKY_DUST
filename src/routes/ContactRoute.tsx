@@ -41,13 +41,13 @@ export function ContactRoute() {
             }
             className="flex w-full max-w-3xl flex-col items-center text-center"
           >
-            <p className="tabular-nums-mono mb-3 text-[10px] tracking-[0.22em] text-[#7AA7FF]/80 uppercase">
+            <p className="tabular-nums-mono mb-3 text-[10px] tracking-[0.26em] text-[#7AA7FF]/55 uppercase">
               Studio Desk · {brand.name}
             </p>
 
-            <h1 className="font-display text-3xl leading-[1.06] font-bold tracking-[-0.025em] text-white sm:text-5xl lg:text-[3.4rem]">
+            <h1 className="font-display text-3xl leading-[1.06] font-bold tracking-[-0.025em] text-white sm:text-5xl lg:text-[3.55rem]">
               <span>{contact.headlinePrefix} </span>
-              <span className="font-serif font-normal text-[#5E93FF] italic">
+              <span className="font-serif font-normal text-[#5E93FF] italic drop-shadow-[0_0_24px_rgba(94,147,255,0.45)]">
                 {period}
               </span>
               <span> {contact.headlineSuffix}</span>

@@ -17,7 +17,7 @@ import { useUi } from '../../state/uiStore.tsx';
 
 const GLASS_TILE_STYLE = {
   background:
-    'radial-gradient(circle at 22% 18%, rgba(212, 168, 128, 0.16) 0%, rgba(255, 255, 255, 0.06) 52%, rgba(0, 0, 0, 0.12) 100%)',
+    'radial-gradient(ellipse at 24% 8%, rgba(226, 174, 130, 0.28) 0%, rgba(145, 148, 156, 0.22) 48%, rgba(50, 52, 60, 0.28) 100%)',
 };
 
 export function MenuLevels() {

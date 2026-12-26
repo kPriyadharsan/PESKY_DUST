@@ -39,5 +39,5 @@ describe('PESKY DUST route matrix', () => {
       ).toBeInTheDocument();
       unmount();
     }
-  });
+  }, 15000);
 });

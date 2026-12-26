@@ -21,6 +21,19 @@ export function LabHero({
   onSelectTool,
   onToggleWorkstation,
 }: LabHeroProps) {
+  if (showWorkstation) {
+    return (
+      <header className="flex flex-col items-center pt-1 text-center">
+        <p className="tabular-nums-mono text-[10px] tracking-[0.28em] text-[#F5EFE6]/65 uppercase sm:text-[11px]">
+          PESKY DUST · BESTSELLERS
+        </p>
+        <h1 className="mt-1 font-display text-4xl leading-[0.94] font-bold tracking-[-0.035em] text-[#F5EFE6] sm:text-6xl lg:text-[4.8rem]">
+          Under <span className="text-[#F59247]">analysis.</span>
+        </h1>
+      </header>
+    );
+  }
+
   return (
     <header className="flex flex-col gap-2 pb-1 lg:flex-row lg:items-end lg:justify-between">
       <div className="space-y-0.5">
@@ -28,7 +41,7 @@ export function LabHero({
           PESKY DUST · BESTSELLERS
         </p>
         <h1 className="font-display text-3xl leading-[0.98] font-bold tracking-[-0.03em] text-[#F5EFE6] sm:text-4xl lg:text-[2.6rem]">
-          Under <span className="text-[#F08A42]">analysis.</span>
+          Under <span className="text-[#F59247]">analysis.</span>
         </h1>
       </div>
 
@@ -41,17 +54,13 @@ export function LabHero({
           type="button"
           onClick={onToggleWorkstation}
           aria-pressed={showWorkstation}
-          className={`tabular-nums-mono inline-flex min-h-9 items-center rounded-pill border px-3 text-[10px] tracking-[0.13em] uppercase transition-colors ${
-            showWorkstation
-              ? 'border-transparent bg-[#F08A42] font-semibold text-[#1A110C]'
-              : 'border-white/20 bg-white/[0.05] text-[#F5EFE6]/75 hover:border-[#F08A42] hover:text-[#F5EFE6]'
-          }`}
+          className="tabular-nums-mono inline-flex min-h-9 items-center rounded-pill border border-white/20 bg-white/[0.06] px-3 text-[10px] tracking-[0.13em] text-[#F5EFE6]/80 uppercase transition-colors hover:border-[#F59247] hover:text-[#F5EFE6]"
         >
-          Console
+          ← Console
         </button>
 
         {LAB_TOOLS.map((item) => {
-          const isSelected = !showWorkstation && item.id === activeTool;
+          const isSelected = item.id === activeTool;
           return (
             <button
               key={item.id}
@@ -62,10 +71,10 @@ export function LabHero({
               className={`tabular-nums-mono inline-flex min-h-9 items-center gap-1.5 rounded-pill border px-2.5 text-[10px] tracking-[0.12em] uppercase transition-colors sm:px-3 ${
                 isSelected
                   ? 'border-transparent bg-[#F5EFE6] font-semibold text-[#1A110C]'
-                  : 'border-white/20 bg-white/[0.05] text-[#F5EFE6]/75 hover:border-[#F08A42] hover:text-[#F5EFE6]'
+                  : 'border-white/20 bg-white/[0.05] text-[#F5EFE6]/75 hover:border-[#F59247] hover:text-[#F5EFE6]'
               }`}
             >
-              <span className={isSelected ? 'text-[#B45E21]' : 'text-[#F08A42]'}>{item.code}</span>
+              <span className={isSelected ? 'text-[#B45E21]' : 'text-[#F59247]'}>{item.code}</span>
               <span>{item.label}</span>
             </button>
           );

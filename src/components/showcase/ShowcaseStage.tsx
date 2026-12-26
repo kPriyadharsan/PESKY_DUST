@@ -153,11 +153,11 @@ export function ShowcaseStage({
     }
     wheelAccumRef.current += event.deltaY;
 
-    // Fast, responsive threshold & cooldown for smooth continuous product stepping
-    if (Math.abs(wheelAccumRef.current) >= 28) {
+    // Balanced threshold & cooldown so scrolling feels responsive while letting the color fade breathe
+    if (Math.abs(wheelAccumRef.current) >= 34) {
       const direction: 1 | -1 = wheelAccumRef.current > 0 ? 1 : -1;
       wheelAccumRef.current = 0;
-      wheelCooldownUntilRef.current = now + 135;
+      wheelCooldownUntilRef.current = now + 220;
       stepSlide(direction);
     }
   }

@@ -1,138 +1,244 @@
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 
 interface RetroWorkstationProps {
   onPowerOn: () => void;
 }
 
 /**
- * Original architectural line/shaded illustration of a classic beige studio CRT workstation.
- * Clicking the power button or screen boots the live Bestsellers analysis console.
+ * Original large-scale 3/4 isometric beige studio CRT workstation SVG.
+ * Zero external assets or brand copying — built exclusively for PESKY DUST.
  */
 export function RetroWorkstation({ onPowerOn }: RetroWorkstationProps) {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
-    <div className="flex flex-col items-center gap-4">
-      <button
-        type="button"
-        onClick={onPowerOn}
-        aria-label="Power on Bestsellers analysis terminal"
-        className="group relative flex cursor-pointer flex-col items-center rounded-3xl p-2 focus-visible:outline-2"
+    <button
+      type="button"
+      onClick={onPowerOn}
+      aria-label="Power on Bestsellers analysis terminal"
+      className="group relative mx-auto flex w-full max-w-[490px] cursor-pointer flex-col items-center rounded-3xl focus-visible:outline-2 lg:max-w-[560px]"
+    >
+      <svg
+        viewBox="0 0 600 410"
+        className="h-auto w-full drop-shadow-[0_34px_52px_rgba(0,0,0,0.52)] transition-transform duration-300 ease-[var(--pd-ease-editorial)] group-hover:-translate-y-1.5"
+        aria-hidden="true"
       >
-        <svg
-          viewBox="0 0 420 290"
-          className="h-auto w-full max-w-[330px] drop-shadow-[0_28px_46px_rgba(0,0,0,0.55)] transition-transform duration-300 ease-[var(--pd-ease-editorial)] group-hover:-translate-y-1 sm:max-w-[390px] lg:max-w-[420px]"
-          aria-hidden="true"
+        <defs>
+          <linearGradient id="pd-crt-top" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#F5F0E7" />
+            <stop offset="100%" stopColor="#DFD7C8" />
+          </linearGradient>
+          <linearGradient id="pd-crt-front" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#EDE6DA" />
+            <stop offset="100%" stopColor="#D6CEC0" />
+          </linearGradient>
+          <linearGradient id="pd-crt-side" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#CFC6B7" />
+            <stop offset="100%" stopColor="#B8AFA0" />
+          </linearGradient>
+          <linearGradient id="pd-screen-glare" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#26282E" />
+            <stop offset="45%" stopColor="#0D0F12" />
+            <stop offset="100%" stopColor="#050608" />
+          </linearGradient>
+        </defs>
+
+        {/* Ground contact glow */}
+        <ellipse cx="305" cy="368" rx="225" ry="26" fill="rgba(0,0,0,0.34)" />
+
+        {/* Floppy diskette lying flat left of keyboard */}
+        <g transform="translate(120 264) skewX(-28) scale(1 0.56)">
+          <rect width="74" height="68" rx="4" fill="#6E7480" />
+          <rect x="10" y="6" width="48" height="28" rx="2" fill="#ECE6DC" />
+          <rect x="15" y="13" width="38" height="5" rx="1" fill="#F08A42" />
+          <rect x="20" y="42" width="34" height="26" rx="2" fill="#C4C9D1" />
+          <rect x="38" y="46" width="9" height="16" rx="1" fill="#5A606A" />
+        </g>
+
+        {/* Monitor isometric top roof */}
+        <path
+          d="M214 58 Q214 40 236 36 L328 18 Q352 14 374 28 L428 56 Q442 66 426 78 L366 96 L220 74 Z"
+          fill="url(#pd-crt-top)"
+        />
+        {/* Cooling vents across top slope */}
+        {[0, 1, 2, 3, 4, 5, 6, 7].map((idx) => (
+          <line
+            key={idx}
+            x1={250 + idx * 17}
+            y1={42 - idx * 1.4}
+            x2={278 + idx * 17}
+            y2={56 - idx * 1.2}
+            stroke="#C7BEAE"
+            strokeWidth="4.2"
+            strokeLinecap="round"
+          />
+        ))}
+
+        {/* Monitor right depth side panel */}
+        <path
+          d="M366 92 Q378 86 382 76 L432 58 Q442 58 442 74 L434 252 Q432 266 420 272 L364 302 L360 284 Z"
+          fill="url(#pd-crt-side)"
+        />
+        {/* Recessed handle shadow on side */}
+        <path
+          d="M386 112 L424 98"
+          stroke="#9E9586"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          opacity="0.65"
+        />
+
+        {/* Monitor main front face (tilted slightly in 3/4 view) */}
+        <path
+          d="M208 66 Q210 52 228 54 L360 76 Q378 80 376 98 L366 286 Q364 304 344 300 L218 274 Q202 270 202 252 Z"
+          fill="url(#pd-crt-front)"
+        />
+
+        {/* Recessed bezel frame */}
+        <path
+          d="M222 88 Q223 78 235 80 L346 98 Q357 100 356 112 L350 208 Q349 218 338 216 L228 196 Q218 194 218 184 Z"
+          fill="#C2B9A9"
+        />
+        {/* Deep curved CRT glass screen */}
+        <path
+          d="M228 95 Q229 87 238 89 L340 105 Q349 107 348 116 L343 200 Q342 208 333 206 L234 189 Q226 187 226 179 Z"
+          fill="url(#pd-screen-glare)"
+        />
+        {/* Subtle CRT glass reflection arc */}
+        <path
+          d="M234 96 Q285 98 338 112 L334 134 Q282 122 232 118 Z"
+          fill="rgba(255,255,255,0.035)"
+        />
+        {/* Faint phosphor prompt on CRT */}
+        <text
+          x="286"
+          y="148"
+          textAnchor="middle"
+          fill="#F59247"
+          fontFamily="JetBrains Mono, monospace"
+          fontSize="11"
+          letterSpacing="2"
+          opacity="0.72"
+          transform="rotate(9.5 286 148)"
         >
-          {/* Ambient warm floor pool */}
-          <ellipse cx="210" cy="264" rx="168" ry="18" fill="rgba(240,138,66,0.12)" />
+          PD-LAB
+        </text>
+        <text
+          x="285"
+          y="165"
+          textAnchor="middle"
+          fill="#9CE0AF"
+          fontFamily="JetBrains Mono, monospace"
+          fontSize="8.5"
+          opacity="0.58"
+          transform="rotate(9.5 285 165)"
+        >
+          BOOT _
+        </text>
 
-          {/* Floppy disk resting beside chassis */}
-          <g transform="translate(56 206) rotate(-14)">
-            <rect width="58" height="54" rx="4" fill="#6F737A" />
-            <rect x="8" y="4" width="38" height="22" rx="2" fill="#ECE6DC" />
-            <rect x="12" y="9" width="30" height="4" rx="1" fill="#F08A42" />
-            <rect x="16" y="34" width="26" height="20" rx="2" fill="#C7C9CE" />
-          </g>
+        {/* Horizontal floppy slot */}
+        <path
+          d="M262 222 L334 235 L333 246 L261 233 Z"
+          fill="#1B1612"
+        />
 
-          {/* Main CRT monitor chassis — warm isometric cream */}
-          <path
-            d="M126 42 Q126 24 146 24 L274 24 Q294 24 294 42 L294 196 Q294 210 280 212 L140 212 Q126 210 126 196 Z"
-            fill="#EAE3D7"
-          />
-          <path
-            d="M276 24 L294 42 L294 196 L280 212 L276 206 Z"
-            fill="#CFC6B8"
-          />
-          {/* Top vents */}
-          {[150, 166, 182, 198, 214, 230, 246, 262].map((vx) => (
-            <rect key={vx} x={vx} y="31" width="6" height="12" rx="2" fill="#C5BCB0" />
-          ))}
+        {/* Yellow sticky note stuck to lower-left bezel */}
+        <g transform="translate(228 242) rotate(9)">
+          <rect width="34" height="27" rx="1.5" fill="#F2D874" />
+          <line x1="6" y1="9" x2="27" y2="9" stroke="#8C7834" strokeWidth="1.6" />
+          <line x1="6" y1="15" x2="22" y2="15" stroke="#8C7834" strokeWidth="1.5" opacity="0.8" />
+        </g>
 
-          {/* Recessed CRT screen bezel */}
-          <rect x="148" y="56" width="124" height="92" rx="10" fill="#B8B0A3" />
-          <rect x="155" y="63" width="110" height="78" rx="6" fill="#101215" />
+        {/* Crisp PESKY stamp above sticky note */}
+        <text
+          x="228"
+          y="232"
+          fill="#6C6255"
+          fontFamily="Space Grotesk, sans-serif"
+          fontSize="9"
+          fontWeight="700"
+          letterSpacing="2.2"
+          transform="rotate(9.5 228 232)"
+        >
+          PESKY
+        </text>
 
-          {/* Subtle green/amber boot glyph on CRT */}
-          <text
-            x="210"
-            y="99"
-            textAnchor="middle"
-            fill="#F08A42"
-            fontFamily="JetBrains Mono, monospace"
-            fontSize="10"
-            letterSpacing="2"
-          >
-            PD-LAB 1.0
-          </text>
-          <text
-            x="210"
-            y="115"
-            textAnchor="middle"
-            fill="#8ED4A1"
-            fontFamily="JetBrains Mono, monospace"
-            fontSize="8.5"
-            opacity="0.85"
-          >
-            CLICK TO BOOT _
-          </text>
+        {/* Pulsing amber LED indicator */}
+        <motion.circle
+          cx="326"
+          cy="266"
+          r="4.2"
+          fill="#F59247"
+          animate={prefersReducedMotion ? { opacity: 1 } : { opacity: [0.45, 1, 0.45] }}
+          transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+        />
 
-          {/* Diskette slot */}
-          <rect x="184" y="164" width="68" height="7" rx="3" fill="#231D19" />
-          {/* Tiny sticky note */}
-          <rect x="148" y="176" width="32" height="24" rx="1" fill="#F2D874" transform="rotate(-4 164 188)" />
-          <line x1="154" y1="184" x2="173" y2="183" stroke="#9B8642" strokeWidth="1.5" />
-          <line x1="154" y1="190" x2="170" y2="189" stroke="#9B8642" strokeWidth="1.5" />
+        {/* Tactile square power button */}
+        <path
+          d="M337 258 L352 261 L351 276 L336 273 Z"
+          fill="#DED6C8"
+          stroke="#9B9183"
+          strokeWidth="1.1"
+        />
 
-          {/* Chassis base plinth */}
-          <rect x="116" y="210" width="188" height="14" rx="5" fill="#DFD7CA" />
+        {/* Base plinth underneath CRT */}
+        <path
+          d="M196 270 L348 302 Q362 305 376 298 L430 272 L430 284 L366 318 Q352 324 334 319 L194 286 Q188 282 190 274 Z"
+          fill="#CFC7B8"
+        />
+        <path
+          d="M196 266 L348 298 L368 290 L216 258 Z"
+          fill="#ECE6DA"
+        />
 
-          {/* Glowing Power LED */}
-          <motion.circle
-            cx="256"
-            cy="189"
-            r="3.6"
-            fill="#F08A42"
-            animate={{ opacity: [0.55, 1, 0.55] }}
-            transition={{ duration: 1.9, repeat: Infinity, ease: 'easeInOut' }}
-          />
-          {/* Power switch button */}
-          <rect x="266" y="182" width="12" height="14" rx="2.5" fill="#D5CCC0" stroke="#9E9487" strokeWidth="1" />
+        {/* Curved mouse cable exiting right side */}
+        <path
+          d="M398 298 C446 312, 434 356, 396 364"
+          fill="none"
+          stroke="#DDD6C9"
+          strokeWidth="3"
+          strokeLinecap="round"
+        />
 
-          {/* Minimal label */}
-          <text
-            x="148"
-            y="170"
-            fill="#6C6257"
-            fontFamily="JetBrains Mono, monospace"
-            fontSize="7"
-            letterSpacing="1.6"
-          >
-            PESKY
-          </text>
+        {/* Isometric cream mouse */}
+        <g transform="translate(362 346) rotate(-14)">
+          <rect width="38" height="28" rx="11" fill="#ECE6DA" />
+          <path d="M1 14 L37 14 Q36 26 24 27 L14 27 Q2 26 1 14 Z" fill="#CFC6B7" opacity="0.5" />
+          <line x1="12" y1="6" x2="12" y2="14" stroke="#B7AEA0" strokeWidth="1" />
+        </g>
 
-          {/* Compact mechanical keyboard */}
-          <path d="M108 238 L292 238 L306 270 L94 270 Z" fill="#E8E1D5" />
-          <path d="M94 270 L306 270 L306 277 Q306 280 301 280 L99 280 Q94 280 94 277 Z" fill="#BFB6A8" />
-          {[0, 1, 2].map((row) => (
-            <rect
-              key={row}
-              x={112 - row * 5}
-              y={243 + row * 8}
-              width={176 + row * 10}
-              height="5"
-              rx="1.5"
-              fill="#D0C7BA"
-            />
-          ))}
-
-          {/* Mouse & curved cable */}
-          <path d="M294 218 C345 218, 344 252, 336 258" fill="none" stroke="#DDD6C9" strokeWidth="2.5" />
-          <rect x="324" y="256" width="26" height="20" rx="8" fill="#EAE3D7" />
-        </svg>
-
-        <span className="tabular-nums-mono mt-1 inline-flex min-h-10 items-center gap-2 rounded-pill border border-[#F08A42]/45 bg-[#2A1C15]/85 px-5 text-[11px] font-medium tracking-[0.16em] text-[#F5EFE6] uppercase transition-colors group-hover:border-[#F08A42] group-hover:bg-[#F08A42] group-hover:text-[#1A110C]">
-          <span>Power On Console</span>
-        </span>
-      </button>
-    </div>
+        {/* Isometric mechanical keyboard floating cleanly forward-left */}
+        <path
+          d="M138 302 L322 338 L302 368 L114 328 Z"
+          fill="#F0EAE0"
+        />
+        <path
+          d="M114 328 L302 368 L302 378 L114 338 Z"
+          fill="#C2B9A9"
+        />
+        <path
+          d="M302 368 L322 338 L322 347 L302 378 Z"
+          fill="#ADA394"
+        />
+        {/* Individual subtle keycap rows */}
+        {[0, 1, 2, 3].map((row) => {
+          const rx = 140 - row * 5.8;
+          const ry = 307 + row * 7.2;
+          return (
+            <g key={row}>
+              {Array.from({ length: 12 }).map((_, col) => (
+                <path
+                  key={col}
+                  d={`M ${rx + col * 14.2} ${ry + col * 2.7} l 11 2.1 l -2.6 4.2 l -11 -2.1 Z`}
+                  fill="#FDFBF7"
+                  stroke="#CEC5B6"
+                  strokeWidth="0.6"
+                />
+              ))}
+            </g>
+          );
+        })}
+      </svg>
+    </button>
   );
 }

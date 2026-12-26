@@ -7,131 +7,196 @@ interface VhsShelfProps {
   onPlayEssay: (index: number) => void;
 }
 
-const ARCHIVE_RESERVE_LABELS = ['BLANK', 'BLANK', 'BLANK', 'BLANK', 'BLANK'];
+const LEFT_BLANKS = 7;
+const RIGHT_BLANKS = 7;
+
+function RainbowBand() {
+  return (
+    <span
+      aria-hidden="true"
+      className="block h-3 w-full shrink-0"
+      style={{
+        background:
+          'linear-gradient(90deg, #91D2C5 0%, #91D2C5 20%, #BBDDA5 20%, #BBDDA5 40%, #F3DA9C 40%, #F3DA9C 60%, #F0B69C 60%, #F0B69C 80%, #DF9CB5 80%, #DF9CB5 100%)',
+      }}
+    />
+  );
+}
 
 /**
- * Tactile dark walnut shelf of vertical VHS cassettes inspired by classic analog archives.
- * Original PESKY DUST cassette shells with color-banded paper spines.
+ * Full-bleed edge-to-edge VHS cassette archive shelf inspired by classic tactile video archives.
+ * Original PESKY DUST cassette shells with pastel color-banded paper spines and vertical italic ink.
  */
 export function VhsShelf({ essays, onPlayEssay }: VhsShelfProps) {
   const prefersReducedMotion = useReducedMotion();
 
-  // Frame the live playable essays symmetrically between subtle blank reserve tapes
-  const leftReserve = ARCHIVE_RESERVE_LABELS.slice(0, 4);
-  const rightReserve = ARCHIVE_RESERVE_LABELS.slice(0, 4);
-
   return (
-    <div className="flex flex-1 flex-col items-center justify-center">
-      <div className="relative w-full max-w-[1160px] overflow-hidden pt-4">
-        <div
-          role="list"
-          aria-label="VHS Cassette Archive"
-          className="flex items-end justify-center gap-1.5 px-2 sm:gap-2.5 md:gap-3"
-        >
-          {/* Left reserve blank cassettes (hidden gradually on narrower viewports) */}
-          {leftReserve.map((_, idx) => (
-            <div
-              key={`l-${idx}`}
-              aria-hidden="true"
-              className={`h-[min(300px,44dvh)] w-11 shrink-0 rounded-t-md border border-white/[0.06] bg-gradient-to-b from-[#2b2824] via-[#1c1a17] to-[#12110f] p-1.5 opacity-75 shadow-[inset_-2px_0_4px_rgba(0,0,0,0.6),0_12px_24px_rgba(0,0,0,0.45)] sm:h-[min(350px,48dvh)] sm:w-14 md:h-[min(380px,50dvh)] ${
-                idx < 2 ? 'hidden lg:flex' : idx === 2 ? 'hidden sm:flex' : 'hidden md:flex'
-              } flex-col`}
-            >
-              <div className="flex flex-1 flex-col items-center justify-between rounded-[3px] bg-[#dcd6cb]/85 py-2.5 text-[#34302b]/65">
-                <span className="h-2.5 w-full bg-gradient-to-r from-[#d59c5b]/60 via-[#c97e68]/60 to-[#6e8a9c]/60" />
-                <span className="tabular-nums-mono [writing-mode:vertical-rl] rotate-180 text-[10px] tracking-[0.26em] uppercase">
-                  Archive
-                </span>
-                <span className="tabular-nums-mono text-[8px] tracking-widest uppercase">
+    <div className="relative flex min-h-0 flex-1 flex-col items-center justify-center overflow-hidden">
+      {/* Edge-to-edge cassette stack bleeding past left & right bezel edges */}
+      <div
+        role="list"
+        aria-label="VHS Cassette Archive"
+        className="flex w-[calc(100%+4rem)] items-end justify-center gap-1 sm:gap-1.5"
+      >
+        {/* Left reserve blank cassettes */}
+        {Array.from({ length: LEFT_BLANKS }).map((_, idx) => (
+          <div
+            key={`l-${idx}`}
+            aria-hidden="true"
+            className={`h-[min(520px,62dvh)] w-[clamp(58px,6.2vw,84px)] shrink-0 flex-col rounded-t-[6px] border border-white/[0.06] bg-gradient-to-r from-[#2E2E30] via-[#1C1C1E] to-[#111113] p-1.5 opacity-60 shadow-[inset_0_2px_4px_rgba(255,255,255,0.08),0_18px_36px_rgba(0,0,0,0.65)] ${
+              idx < 3
+                ? 'hidden xl:flex'
+                : idx < 5
+                  ? 'hidden lg:flex'
+                  : idx === 5
+                    ? 'hidden sm:flex'
+                    : 'flex'
+            }`}
+          >
+            <div className="flex flex-1 flex-col items-center justify-between overflow-hidden rounded-[2px] bg-[#ECEAE4] py-2 text-[#444]">
+              <div className="w-full space-y-1">
+                <span className="tabular-nums-mono block text-center text-[8px] font-semibold tracking-[0.14em] text-[#555]/75">
                   T-180
                 </span>
+                <RainbowBand />
+              </div>
+
+              <span className="font-serif text-lg font-bold tracking-[0.12em] text-[#283B6F]/70 uppercase italic [writing-mode:vertical-rl] rotate-180 sm:text-xl">
+                BLANK
+              </span>
+
+              <div className="w-full space-y-1">
+                <span className="block text-center text-[6px] leading-tight tracking-[0.14em] text-[#666]/70 uppercase">
+                  Archive
+                  <br />
+                  Cassette
+                </span>
+                <RainbowBand />
               </div>
             </div>
-          ))}
+            <div className="mt-1.5 flex h-9 items-center justify-between rounded-b-[2px] border-t border-white/10 bg-[#18181A] px-1">
+              <span className="h-5 w-1.5 rounded-full bg-black/50" />
+              <span className="h-5 w-1.5 rounded-full bg-black/50" />
+            </div>
+          </div>
+        ))}
 
-          {/* Playable live PESKY DUST feature cassettes */}
-          {essays.map((essay, idx) => (
-            <motion.div
-              key={essay.id}
-              role="listitem"
-              whileHover={prefersReducedMotion ? { y: 0, scale: 1 } : { y: -18, scale: 1.02 }}
-              transition={{ type: 'spring', stiffness: 420, damping: 28 }}
-              className="shrink-0"
+        {/* Playable live PESKY DUST feature cassettes dead center */}
+        {essays.map((essay, idx) => (
+          <motion.div
+            key={essay.id}
+            role="listitem"
+            whileHover={prefersReducedMotion ? { y: 0, scale: 1 } : { y: -26, scale: 1.018 }}
+            transition={{ type: 'spring', stiffness: 420, damping: 28 }}
+            className="z-10 shrink-0"
+          >
+            <button
+              type="button"
+              onClick={() => onPlayEssay(idx)}
+              aria-label={`Play tape ${essay.code}: ${essay.title}`}
+              className="group relative flex h-[min(540px,64dvh)] w-[clamp(74px,7.2vw,94px)] cursor-pointer flex-col rounded-t-[6px] border border-white/25 bg-gradient-to-r from-[#3D3C3A] via-[#202022] to-[#121214] p-1.5 shadow-[0_24px_48px_rgba(0,0,0,0.85)] transition-colors hover:border-[#F2DEC0] focus-visible:outline-2"
             >
-              <button
-                type="button"
-                onClick={() => onPlayEssay(idx)}
-                aria-label={`Play tape ${essay.code}: ${essay.title}`}
-                className="group relative flex h-[min(320px,47dvh)] w-20 cursor-pointer flex-col rounded-t-md border border-white/25 bg-gradient-to-b from-[#342f2a] via-[#1f1c19] to-[#12110f] p-1.5 shadow-[0_18px_36px_rgba(0,0,0,0.65)] transition-colors hover:border-[#E7D4B6] focus-visible:outline-2 sm:h-[min(370px,51dvh)] sm:w-20 md:h-[min(410px,54dvh)] md:w-22"
-              >
-                <div className="flex flex-1 flex-col items-center justify-between overflow-hidden rounded-[3px] bg-[#F2ECE0] py-3 text-[#181614] shadow-inner">
-                  {/* Accent color-stripe header */}
-                  <div className="w-full space-y-1">
-                    <span
-                      className="block h-3 w-full"
-                      style={{
-                        background: `linear-gradient(90deg, ${essay.accentHex} 0%, ${essay.accentHex}BB 65%, #1A1816 100%)`,
-                      }}
-                    />
-                    <span className="tabular-nums-mono block text-center text-[8px] font-semibold tracking-[0.14em] text-[#554F47] uppercase">
-                      {essay.code}
-                    </span>
-                  </div>
+              <div className="relative flex flex-1 flex-col items-center justify-between overflow-hidden rounded-[2px] bg-[#F7F4EE] py-2 text-[#182850] shadow-inner">
+                {/* Subtle horizontal ruled writing lines */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-12 left-1/2 w-px -translate-x-1/2 border-l border-dotted border-black/15"
+                />
 
-                  {/* Vertical handwritten/editorial spine label */}
-                  <div className="my-2 flex flex-1 flex-col items-center justify-center px-1">
-                    <span className="font-serif text-base leading-none font-semibold tracking-tight text-[#1D2B4C] italic [writing-mode:vertical-rl] rotate-180 sm:text-lg md:text-xl">
-                      {essay.title}
-                    </span>
-                  </div>
+                <div className="relative z-10 w-full space-y-1">
+                  <span className="tabular-nums-mono block text-center text-[8px] font-bold tracking-[0.14em] text-[#4C4842] uppercase">
+                    {essay.code}
+                  </span>
+                  <RainbowBand />
+                </div>
 
-                  {/* Duration & tiny play badge */}
-                  <div className="flex w-full flex-col items-center gap-1.5">
-                    <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#181614] text-[#F2ECE0] transition-transform group-hover:scale-110">
+                {/* Vertical handwritten-style navy ink title */}
+                <div className="relative z-10 my-2 flex flex-1 items-center justify-center px-1">
+                  <span className="font-serif text-lg leading-none font-bold tracking-[-0.01em] text-[#1D3068] italic [writing-mode:vertical-rl] rotate-180 sm:text-[1.35rem]">
+                    {essay.title}
+                  </span>
+                </div>
+
+                <div className="relative z-10 w-full space-y-1">
+                  <div className="flex flex-col items-center gap-0.5">
+                    <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#1D3068] text-white shadow-sm transition-transform group-hover:scale-110">
                       <Play className="h-3 w-3 translate-x-[0.5px]" aria-hidden="true" />
                     </span>
-                    <span className="tabular-nums-mono text-[8px] tracking-[0.16em] text-[#554F47]">
+                    <span className="tabular-nums-mono text-[7px] font-semibold tracking-[0.16em] text-[#555]">
                       {essay.durationLabel}
                     </span>
                   </div>
+                  <RainbowBand />
                 </div>
-              </button>
-            </motion.div>
-          ))}
+              </div>
 
-          {/* Right reserve blank cassettes */}
-          {rightReserve.map((_, idx) => (
-            <div
-              key={`r-${idx}`}
-              aria-hidden="true"
-              className={`h-[min(300px,44dvh)] w-11 shrink-0 rounded-t-md border border-white/[0.06] bg-gradient-to-b from-[#2b2824] via-[#1c1a17] to-[#12110f] p-1.5 opacity-75 shadow-[inset_2px_0_4px_rgba(0,0,0,0.6),0_12px_24px_rgba(0,0,0,0.45)] sm:h-[min(350px,48dvh)] sm:w-14 md:h-[min(380px,50dvh)] ${
-                idx >= 2 ? 'hidden lg:flex' : idx === 1 ? 'hidden md:flex' : 'hidden sm:flex'
-              } flex-col`}
-            >
-              <div className="flex flex-1 flex-col items-center justify-between rounded-[3px] bg-[#dcd6cb]/85 py-2.5 text-[#34302b]/65">
-                <span className="h-2.5 w-full bg-gradient-to-r from-[#6e8a9c]/60 via-[#c97e68]/60 to-[#d59c5b]/60" />
-                <span className="tabular-nums-mono [writing-mode:vertical-rl] rotate-180 text-[10px] tracking-[0.26em] uppercase">
-                  Archive
-                </span>
-                <span className="tabular-nums-mono text-[8px] tracking-widest uppercase">
+              <div className="mt-1.5 flex h-9 items-center justify-between rounded-b-[2px] border-t border-white/15 bg-[#1B1B1D] px-1.5">
+                <span className="h-5 w-2 rounded-full bg-black/60" />
+                <span className="h-5 w-2 rounded-full bg-black/60" />
+              </div>
+            </button>
+          </motion.div>
+        ))}
+
+        {/* Right reserve blank cassettes */}
+        {Array.from({ length: RIGHT_BLANKS }).map((_, idx) => (
+          <div
+            key={`r-${idx}`}
+            aria-hidden="true"
+            className={`h-[min(520px,62dvh)] w-[clamp(58px,6.2vw,84px)] shrink-0 flex-col rounded-t-[6px] border border-white/[0.06] bg-gradient-to-r from-[#2E2E30] via-[#1C1C1E] to-[#111113] p-1.5 opacity-60 shadow-[inset_0_2px_4px_rgba(255,255,255,0.08),0_18px_36px_rgba(0,0,0,0.65)] ${
+              idx >= 4
+                ? 'hidden xl:flex'
+                : idx >= 2
+                  ? 'hidden lg:flex'
+                  : idx === 1
+                    ? 'hidden sm:flex'
+                    : 'flex'
+            }`}
+          >
+            <div className="flex flex-1 flex-col items-center justify-between overflow-hidden rounded-[2px] bg-[#ECEAE4] py-2 text-[#444]">
+              <div className="w-full space-y-1">
+                <span className="tabular-nums-mono block text-center text-[8px] font-semibold tracking-[0.14em] text-[#555]/75">
                   T-180
                 </span>
+                <RainbowBand />
+              </div>
+
+              <span className="font-serif text-lg font-bold tracking-[0.12em] text-[#283B6F]/70 uppercase italic [writing-mode:vertical-rl] rotate-180 sm:text-xl">
+                BLANK
+              </span>
+
+              <div className="w-full space-y-1">
+                <span className="block text-center text-[6px] leading-tight tracking-[0.14em] text-[#666]/70 uppercase">
+                  Archive
+                  <br />
+                  Cassette
+                </span>
+                <RainbowBand />
               </div>
             </div>
-          ))}
-        </div>
-
-        {/* Molded walnut shelf rail */}
-        <div
-          aria-hidden="true"
-          className="mx-auto h-4 w-full rounded-sm border-t border-[#755B47]/50 bg-gradient-to-b from-[#49382B] via-[#31251C] to-[#1B140F] shadow-[0_14px_30px_rgba(0,0,0,0.65)]"
-        />
+            <div className="mt-1.5 flex h-9 items-center justify-between rounded-b-[2px] border-t border-white/10 bg-[#18181A] px-1">
+              <span className="h-5 w-1.5 rounded-full bg-black/50" />
+              <span className="h-5 w-1.5 rounded-full bg-black/50" />
+            </div>
+          </div>
+        ))}
       </div>
 
-      <p className="mt-3.5 max-w-[54ch] text-center text-xs leading-relaxed text-[#E7DFD2]/70 sm:mt-4 sm:text-sm">
-        Short visual essays from the PESKY DUST studio archive, stored on a shelf of analog
-        cassettes. Pick a labeled tape to play.
-      </p>
+      {/* Dark walnut shelf ledge */}
+      <div
+        aria-hidden="true"
+        className="relative z-20 h-4 w-full border-t border-[#8D6E52]/45 bg-gradient-to-b from-[#493729] via-[#2B2017] to-[#110C08] shadow-[0_18px_40px_rgba(0,0,0,0.9)]"
+      />
+
+      {/* Side depth vignette fading outer blank cassettes into darkness */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-[#0E0C0A] to-transparent sm:w-40"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-[#0E0C0A] to-transparent sm:w-40"
+      />
     </div>
   );
 }

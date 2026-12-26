@@ -124,7 +124,7 @@ export function PerspectiveTrack({
               transition={
                 prefersReducedMotion
                   ? { duration: 0.08 }
-                  : { type: 'spring', stiffness: 440, damping: 36, mass: 0.62 }
+                  : { type: 'spring', stiffness: 300, damping: 32, mass: 0.82 }
               }
               style={{ zIndex }}
               aria-hidden={!isActive}

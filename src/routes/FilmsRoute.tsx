@@ -15,8 +15,8 @@ export function FilmsRoute() {
   useEffect(() => {
     setShellTheme({
       polarity: 'dark',
-      bgCenter: '#261E18',
-      bgEdge: '#100D0B',
+      bgCenter: '#1A1714',
+      bgEdge: '#0D0B09',
       frameMode: 'document',
     });
     return () => resetShellTheme();
@@ -48,70 +48,67 @@ export function FilmsRoute() {
   }
 
   return (
-    <main
-      aria-label="Motion Archive"
-      className="mx-auto flex min-h-0 w-full max-w-6xl flex-1 flex-col justify-between gap-2 px-[var(--pd-gutter)] pt-16 pb-4 md:pt-[4.75rem] md:pb-5"
-    >
-      <header className="flex flex-wrap items-end justify-between gap-2">
-        <div className="space-y-0.5">
-          <p className="tabular-nums-mono text-[10px] tracking-[0.22em] text-brass uppercase">
-            Motion Pictures · Analog Shelf
-          </p>
-          <h1 className="font-display text-2xl leading-[0.98] font-bold tracking-[-0.025em] text-[#F5EFE6] sm:text-3xl lg:text-[2.3rem]">
-            {activeEssay ? activeEssay.title : 'Studio Tape Archive.'}
-          </h1>
-        </div>
+    <main aria-label="Motion Archive" className="relative flex min-h-0 flex-1 flex-col overflow-hidden">
+      <h1 className="sr-only">{activeEssay ? activeEssay.title : 'Studio Tape Archive.'}</h1>
 
-        {activeEssay && (
-          <button
-            type="button"
-            onClick={() => setPlayingIndex(null)}
-            className="inline-flex min-h-10 items-center gap-2 rounded-pill border border-white/20 bg-white/[0.06] px-4 text-xs font-medium text-[#F5EFE6] transition-colors hover:border-brass"
+      <AnimatePresence mode="wait" initial={false}>
+        {!activeEssay ? (
+          <motion.div
+            key="vhs-shelf"
+            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.99 }}
+            transition={
+              prefersReducedMotion ? { duration: 0.08 } : { duration: 0.24, ease: [0.22, 1, 0.36, 1] }
+            }
+            className="flex min-h-0 flex-1 flex-col justify-between pt-20 pb-5 md:pt-24"
           >
-            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Back to Shelf</span>
-          </button>
+            <VhsShelf essays={films} onPlayEssay={setPlayingIndex} />
+
+            <div className="relative z-20 flex justify-center px-4 pt-3">
+              <p className="tabular-nums-mono rounded-pill border border-white/12 bg-black/45 px-4 py-1.5 text-center text-[10px] tracking-[0.16em] text-[#EDE5DA]/75 uppercase backdrop-blur-md">
+                {films.length} playable tapes · Pick a labeled VHS cassette to play
+              </p>
+            </div>
+          </motion.div>
+        ) : (
+          <motion.div
+            key={`player-${activeEssay.id}`}
+            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.985 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.985 }}
+            transition={
+              prefersReducedMotion ? { duration: 0.08 } : { duration: 0.24, ease: [0.22, 1, 0.36, 1] }
+            }
+            className="mx-auto flex min-h-0 w-full max-w-5xl flex-1 flex-col justify-center gap-3 px-[var(--pd-gutter)] pt-20 pb-6 md:pt-24"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p className="tabular-nums-mono text-[10px] tracking-[0.2em] text-brass uppercase">
+                  {activeEssay.code} · {activeEssay.durationLabel}
+                </p>
+                <p className="font-display text-2xl font-bold text-[#F5EFE6] sm:text-3xl">
+                  {activeEssay.title}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPlayingIndex(null)}
+                className="inline-flex min-h-10 items-center gap-2 rounded-pill border border-white/20 bg-white/[0.06] px-4 text-xs font-medium text-[#F5EFE6] transition-colors hover:border-brass"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Back to Shelf</span>
+              </button>
+            </div>
+
+            <SlideReelViewer
+              essay={activeEssay}
+              onPrevEssay={() => stepEssay(-1)}
+              onNextEssay={() => stepEssay(1)}
+            />
+          </motion.div>
         )}
-      </header>
-
-      <div className="my-auto flex w-full flex-col justify-center">
-        <AnimatePresence mode="wait" initial={false}>
-          {!activeEssay ? (
-            <motion.div
-              key="vhs-shelf"
-              initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.98 }}
-              transition={
-                prefersReducedMotion ? { duration: 0.08 } : { duration: 0.24, ease: [0.22, 1, 0.36, 1] }
-              }
-            >
-              <VhsShelf essays={films} onPlayEssay={setPlayingIndex} />
-            </motion.div>
-          ) : (
-            <motion.div
-              key={`player-${activeEssay.id}`}
-              initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.985 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.985 }}
-              transition={
-                prefersReducedMotion ? { duration: 0.08 } : { duration: 0.24, ease: [0.22, 1, 0.36, 1] }
-              }
-              className="mx-auto w-full max-w-4xl"
-            >
-              <SlideReelViewer
-                essay={activeEssay}
-                onPrevEssay={() => stepEssay(-1)}
-                onNextEssay={() => stepEssay(1)}
-              />
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-
-      <p className="tabular-nums-mono hidden border-t border-white/10 pt-2.5 text-[10px] tracking-[0.18em] text-[#F5EFE6]/45 uppercase sm:block">
-        {films.length} playable tapes · Edited live from Demo Admin · Reduced-motion safe
-      </p>
+      </AnimatePresence>
     </main>
   );
 }

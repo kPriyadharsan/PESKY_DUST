@@ -42,8 +42,8 @@ export function HomeRoute() {
     if (!introCompleted) {
       setShellTheme({
         polarity: 'light',
-        bgCenter: '#F1ECE2',
-        bgEdge: '#D3C9B8',
+        bgCenter: '#E6EFF5',
+        bgEdge: '#B4CCE0',
         frameMode: 'stage',
       });
     }
