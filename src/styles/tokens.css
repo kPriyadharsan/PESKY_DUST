@@ -1,0 +1,131 @@
+/*
+ * PESKY DUST — Design Foundation Tokens (Milestone 0)
+ * Architectural drafting palette, polarity tokens, typography, spacing, radii, and motion.
+ */
+
+:root {
+  /* Core brand palette */
+  --pd-bezel: #121315;
+  --pd-obsidian: #181a1e;
+  --pd-obsidian-elevated: #21242a;
+  --pd-limestone: #f0ede6;
+  --pd-limestone-soft: #e6e1d7;
+  --pd-brass: #b8935e;
+  --pd-brass-hover: #c8a571;
+  --pd-sage: #6d7d72;
+  --pd-signal-amber: #d97e3a;
+
+  /* Default surface gradients */
+  --pd-bg-dark-center: #242830;
+  --pd-bg-dark-edge: #14161a;
+  --pd-bg-light-center: #f4f1ea;
+  --pd-bg-light-edge: #dad3c5;
+  --pd-gradient-dark: radial-gradient(
+    circle at 50% 38%,
+    var(--pd-bg-dark-center) 0%,
+    var(--pd-bg-dark-edge) 76%
+  );
+  --pd-gradient-light: radial-gradient(
+    circle at 50% 38%,
+    var(--pd-bg-light-center) 0%,
+    var(--pd-bg-light-edge) 78%
+  );
+
+  /* Typography families (self-hosted via @fontsource) */
+  --pd-font-display: 'Space Grotesk', system-ui, sans-serif;
+  --pd-font-serif: 'Cormorant Garamond', Georgia, serif;
+  --pd-font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --pd-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Type scale */
+  --pd-text-overline: 0.72rem;
+  --pd-text-body: 0.9375rem;
+  --pd-text-heading: clamp(2rem, 4.4vw, 3.75rem);
+  --pd-text-display: clamp(2.5rem, 6vw, 4.75rem);
+  --pd-text-watermark: clamp(3.75rem, 16vw, 13.5rem);
+
+  /* Spacing scale (4px base unit) */
+  --pd-space-1: 0.25rem;
+  --pd-space-2: 0.5rem;
+  --pd-space-3: 0.75rem;
+  --pd-space-4: 1rem;
+  --pd-space-6: 1.5rem;
+  --pd-space-8: 2rem;
+  --pd-space-12: 3rem;
+  --pd-frame-pad: 0.5rem;
+  --pd-gutter: 1.25rem;
+
+  /* Corner radii */
+  --pd-radius-frame: 1rem;
+  --pd-radius-card: 1.5rem;
+  --pd-radius-pill: 9999px;
+
+  /* Motion timing & easing tokens */
+  --pd-duration-fast: 150ms;
+  --pd-duration-base: 320ms;
+  --pd-duration-backdrop: 650ms;
+  --pd-ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --pd-ease-backdrop: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Default active polarity: dark */
+  --fg-primary: #f7f6f2;
+  --fg-secondary: rgba(247, 246, 242, 0.74);
+  --fg-muted: rgba(247, 246, 242, 0.5);
+  --watermark-color: rgba(255, 255, 255, 0.08);
+  --surface-backdrop: var(--pd-gradient-dark);
+  --surface-glass: rgba(30, 33, 39, 0.58);
+  --surface-pill: rgba(28, 30, 34, 0.44);
+  --surface-pill-active: #f7f6f2;
+  --fg-pill-active: #161719;
+  --border-hairline: rgba(255, 255, 255, 0.16);
+  --border-pill: rgba(255, 255, 255, 0.22);
+  --focus-ring: var(--pd-brass);
+}
+
+[data-polarity='dark'] {
+  color-scheme: dark;
+  --fg-primary: #f7f6f2;
+  --fg-secondary: rgba(247, 246, 242, 0.74);
+  --fg-muted: rgba(247, 246, 242, 0.5);
+  --watermark-color: rgba(255, 255, 255, 0.08);
+  --surface-backdrop: var(--pd-gradient-dark);
+  --surface-glass: rgba(30, 33, 39, 0.58);
+  --surface-pill: rgba(28, 30, 34, 0.44);
+  --surface-pill-active: #f7f6f2;
+  --fg-pill-active: #161719;
+  --border-hairline: rgba(255, 255, 255, 0.16);
+  --border-pill: rgba(255, 255, 255, 0.22);
+  --focus-ring: var(--pd-brass);
+}
+
+[data-polarity='light'] {
+  color-scheme: light;
+  --fg-primary: #161719;
+  --fg-secondary: rgba(22, 23, 25, 0.68);
+  --fg-muted: rgba(22, 23, 25, 0.48);
+  --watermark-color: rgba(20, 22, 26, 0.06);
+  --surface-backdrop: var(--pd-gradient-light);
+  --surface-glass: rgba(245, 243, 238, 0.72);
+  --surface-pill: rgba(244, 241, 235, 0.58);
+  --surface-pill-active: #161719;
+  --fg-pill-active: #f7f6f2;
+  --border-hairline: rgba(22, 23, 25, 0.14);
+  --border-pill: rgba(22, 23, 25, 0.18);
+  --focus-ring: #161719;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --pd-frame-pad: 0.75rem;
+    --pd-gutter: 2rem;
+    --pd-radius-frame: 1.375rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --pd-frame-pad: 1rem;
+    --pd-gutter: 3rem;
+    --pd-radius-frame: 1.75rem;
+  }
+}

@@ -1,0 +1,81 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+@theme inline {
+  --color-bezel: var(--pd-bezel);
+  --color-obsidian: var(--pd-obsidian);
+  --color-limestone: var(--pd-limestone);
+  --color-brass: var(--pd-brass);
+  --color-brass-hover: var(--pd-brass-hover);
+  --color-sage: var(--pd-sage);
+  --color-amber-signal: var(--pd-signal-amber);
+
+  --color-fg-primary: var(--fg-primary);
+  --color-fg-secondary: var(--fg-secondary);
+  --color-fg-muted: var(--fg-muted);
+  --color-glass: var(--surface-glass);
+  --color-hairline: var(--border-hairline);
+
+  --font-display: var(--pd-font-display);
+  --font-serif: var(--pd-font-serif);
+  --font-sans: var(--pd-font-sans);
+  --font-mono: var(--pd-font-mono);
+
+  --radius-frame: var(--pd-radius-frame);
+  --radius-card: var(--pd-radius-card);
+  --radius-pill: var(--pd-radius-pill);
+}
+
+@layer base {
+  html {
+    background-color: var(--pd-bezel);
+    color: var(--fg-primary);
+    font-family: var(--pd-font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--pd-bezel);
+    color: var(--fg-primary);
+    font-size: var(--pd-text-body);
+    line-height: 1.55;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+}
+
+.tabular-nums-mono {
+  font-family: var(--pd-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.pd-frame-shell {
+  min-height: 100dvh;
+  padding: var(--pd-frame-pad);
+  background-color: var(--pd-bezel);
+}
+
+.pd-frame-surface {
+  min-height: calc(100dvh - (var(--pd-frame-pad) * 2));
+  border-radius: var(--pd-radius-frame);
+  background: var(--surface-backdrop);
+  border: 1px solid var(--border-hairline);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
