@@ -1,9 +1,17 @@
 # Dependencies
 node_modules/
+client/node_modules/
+server/node_modules/
 
 # Build output
 dist/
 dist-ssr/
+client/dist/
+client/dist-ssr/
+server/dist/
+
+# Vercel local state
+.vercel/
 
 # Environment variables
 .env

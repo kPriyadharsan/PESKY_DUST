@@ -32,22 +32,57 @@ Standalone frontend implementation of **PESKY DUST**, a fictional everyday-carry
 
 Requires **Node.js >= 22.22.0** (verified on `v26.15.1`).
 
+## Project Structure
+
+This repository uses an npm workspace layout structured for Vercel deployment:
+
+```text
+PESKY_DUST/
+├── client/                  # React 19 + Vite 8 + TypeScript storefront (@pesky-dust/client)
+│   ├── public/              # Static assets served at site root (/brand, /images, favicons, manifest)
+│   ├── src/                 # Components, routes, state, data, styles, and Vitest tests
+│   ├── index.html           # App entry with favicons, manifest, and Open Graph metadata
+│   ├── package.json
+│   ├── tsconfig.json
+│   └── vite.config.ts
+├── docs/                    # Architecture plan & development progress ledger
+├── .env.example             # Placeholder-only env template (no env vars required currently)
+├── package.json             # Monorepo root workspace coordinator
+├── package-lock.json
+├── vercel.json              # Vercel build, output, SPA rewrite, and header configuration
+└── THIRD_PARTY_NOTICES.md
+```
+
+> **Note on `server/` and `shared/`**: PESKY DUST is currently a pure client-side demo with no backend server, database, authentication, or API endpoints (`localStorage` only). Empty `server/` and `shared/` directories were intentionally not invented. When a real backend is needed later, add a `server/` workspace (or Vercel Functions under `api/`) and register it in root `package.json` `workspaces`. The `vercel.json` SPA rewrite already excludes `/api/*`.
+
 ## Local Development
 
 ```bash
 npm install
-npm run dev
+npm run dev          # Starts Vite dev server for client/
 ```
 
 ## Build & Verification
 
 ```bash
-npm run typecheck   # Strict TypeScript check (tsc --noEmit)
-npm run test:run    # Run Vitest unit & integration tests once
-npm run test        # Run Vitest in watch mode
-npm run build       # Production build to dist/
-npm run preview     # Preview production dist/ locally
+npm run typecheck    # Strict TypeScript check in client/ (tsc --noEmit)
+npm run test:run     # Run Vitest unit & integration tests once
+npm run test         # Run Vitest in watch mode
+npm run build        # Production build to client/dist/
+npm run preview      # Preview client/dist/ locally
 ```
+
+## Vercel Deployment Settings
+
+`vercel.json` at the repository root configures deployment automatically:
+
+- **Framework Preset**: Vite
+- **Root Directory**: `.` (repository root)
+- **Install Command**: `npm install`
+- **Build Command**: `npm run build`
+- **Output Directory**: `client/dist`
+- **SPA Fallback**: All non-`/api/` paths fall back to `/index.html` after static files resolve
+- **Environment Variables**: None required for the current pure frontend build (see [`.env.example`](./.env.example))
 
 ## Project Documentation
 

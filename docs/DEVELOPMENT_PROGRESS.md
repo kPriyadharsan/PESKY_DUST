@@ -150,3 +150,76 @@
     - Desktop `1440×900` Intro + Frosted Menu + Collection + Shop: `ev_a77851f300ab2336c88315691acb0d149a8ea2e0c6c587bff9eddbba0a9a3162` (`91/91` HTTP 2xx)
     - Desktop `1440×900` PDP + Lab + VHS Shelf + 35mm Contact Sheet + Contact: `ev_09ac4efafdc1b8ec22f8fe73c4e565835a3b7219e154b394eb64d79e3f37bfc2` (`15/15` steps, `107/107` HTTP 2xx)
     - Mobile `390×844` Intro + Lab + VHS Shelf + 35mm Contact Sheet: `ev_9996fec8fa08d58922dc52fc097ed7543312ef3f8cea6ddc2c52cbab59b6bc11` (`11/11` steps, `0` errors)
+
+---
+
+## Responsive Engineering & Mobile Optimization Sprint (`COMPLETED`, uncommitted on `5cc2e69`)
+
+- **Scope & Constraints**:
+  - Dedicated responsive audit and refinement pass over the existing PESKY DUST storefront (`index.html`, `src/styles/globals.css`, navigation/overlays, intro, showcase, PDP, editorial, lab, films, contact).
+  - Preserved the locked `100dvh` outer bezel with zero outer browser scrollbars (`html` and `body` both compile to `height: 100dvh; overflow: hidden; overscroll-behavior: none`), while enabling clean internal scrolling (`.pd-admin-scroll`) and compact `@media (max-height: 520px/540px)` spacing for overlays, forms, and constrained landscape phones.
+- **Modified Files (24 source files + this ledger)**:
+  - `index.html`, `src/styles/globals.css`
+  - `src/components/brand/PeskyDustWordmark.tsx`, `src/components/ui/SwatchDots.tsx`
+  - `src/components/layout/FloatingHeader.tsx`, `src/components/layout/MenuLevels.tsx`, `src/components/layout/AmbientNoticePill.tsx`, `src/components/layout/CartDrawer.tsx`, `src/components/layout/DemoNoticeModal.tsx`
+  - `src/components/intro/HorizonIntro.tsx`
+  - `src/components/showcase/FilterBar.tsx`, `src/components/showcase/ShowcaseStage.tsx`
+  - `src/components/pdp/ProductDetailView.tsx`
+  - `src/components/about/SpecimenBinder.tsx`
+  - `src/components/films/VhsShelf.tsx`
+  - `src/components/lab/LabHero.tsx`, `src/components/lab/RetroWorkstation.tsx`, `src/components/lab/ColorwayMixer.tsx`, `src/components/lab/PatinaSimulator.tsx`, `src/components/lab/AcousticBench.tsx`, `src/components/lab/BestSellersPanel.tsx`
+  - `src/components/contact/MockInquiryForm.tsx`
+  - `src/routes/LabRoute.tsx`, `src/routes/ContactRoute.tsx`
+- **Defects Discovered & Resolved**:
+  1. **Safe-area insets missing**: Added `viewport-fit=cover` (`index.html`) and `max(var(--pd-frame-pad), env(safe-area-inset-*))` on `.pd-frame-shell`, plus safe-area padding on `FloatingHeader`, `AmbientNoticePill`, and `CartDrawer`.
+  2. **Tiny mobile (`320×740`)**: `PeskyDustWordmark` wrapped onto 2 lines (now single-line `whitespace-nowrap`, fluid size/tracking); `MenuLevels` `Collection` subtitle collided with the chevron pill (now `min-w-0` + `truncate` + `gap-3`); `FilterBar` pills wrapped tightly (fluid padding/gap/type); `SwatchDots` widened from `36px` → `44px` (`min-w-11`); `ColorwayMixer` swatch pills raised from `28px` → `40px`.
+  3. **Mobile landscape (`844×390`, `932×430`)**: `AmbientNoticePill` overlapped `ENTER SHOWCASE` on intro; `#pd-command-menu` clipped its bottom `Admin` footer; `RetroWorkstation` CRT monitor clipped vertically; `VhsShelf` cassette labels/play icons clipped; `SpecimenBinder` outer rows tucked under navbar and `· {plate.code}` crowded adjacent frames; `ContactRoute` `text-5xl` headline pushed below navbar. Fixed with `clamp(..., min(vw, dvh), ...)` typography/sizing, `[@media(max-height:520px/540px)]` compact layouts, `hidden lg:inline` plate stamp, and `.pd-admin-scroll` internal overflow guards on menus, modals, forms, PDP, and lab panels.
+  4. **Breakpoint collision (`1024×768`)**: `ProductDetailView` aligned `< Back`/`Overview`/`Details` inline with the centered `496px` navbar at `lg:` (`1024px`), overlapping `Details`. Moved the inline header plane to `xl:` (`1280px+`).
+  5. **Ultrawide edge bleed (`1920×1080`)**: `VhsShelf` left/right blank reserve cassettes stopped slightly short of `1920px` corners. Increased `LEFT_BLANKS`/`RIGHT_BLANKS` from `7` → `9` (`hidden 2xl:flex` on outer 2 per side) for seamless edge-to-edge bleed.
+  6. **Demo notice honesty**: Updated `DemoNoticeModal` copy to accurately list `pd_cms_v1` alongside `pd_cart_v1` and `pd_notice_seen`.
+- **Automated Verification (post-fix)**:
+  - `npm run typecheck`: **0 errors** (`tsc --noEmit`).
+  - `npx vitest run --maxWorkers=2`: **9/9 test files, 27/27 tests passed** (`18.69s`; non-failing React `AnimatePresence`/`RouterProvider` `act(...)` stderr notices remain).
+  - `npm run build`: **clean** (`1.31s`; `dist/index.html` `0.80 kB`, CSS `15.46 kB` gzip, main JS `172.47 kB` gzip, lazy `AboutRoute` `3.60 kB`, `FilmsRoute` `4.12 kB`, `LabRoute` `10.88 kB`, `AdminRoute` `11.26 kB` gzip).
+- **REA MCP Browser Verification (`http://127.0.0.1:4173/`, Chromium `159.0.8154.113`, `0` page errors; all 12 IDs confirmed in `resp_spot.json`)**:
+  - **Baseline**:
+    - `320×740`: `ev_7d325db53d72e135e5cc34a943660ebf12428cafd1659842a55a3c0502d7758b`
+    - `844×390`: `ev_167682988fb2bdb5a0af3724859416fbfabc2efe5e422d9b47f76e33b4a1f9a0`
+    - `768×1024`: `ev_4b89fee83783d75898b9c28f3fe5b194055ddb521c94ad3ff642fd950575c6a5`
+    - `1024×768`: `ev_60cd07bddf6cd7e330126c42bcbe211f5c94535a97b5f451ea7c2c3aa1e951c2`
+    - `1920×1080`: `ev_86041531e91fc6756dbc02a82fc20f3564f414f49e5fa0754536c0e4d8971712`
+  - **Post-Fix Re-Verification**:
+    - `320×740`: `ev_bd2128b50dfc6037d7d6718bb5aa1bbaab856f72f005ea5e558037cc6045770d` (single-line wordmark, clean menu & stage)
+    - `844×390`: `ev_e283d0f1580be32caa58fd175b89c46c840691bc4ed43e1f74a153b0ee3638b6` (Intro, Menu, Lab, Films, About, Contact fit without clipping)
+    - `1024×768` (`/shop/fold-wallet`): `ev_82e4a9b2545d124acab86206f48f3583bef415c5719cce9c7caab33137ffb694` (zero navbar overlap)
+    - `1920×1080` (`/films`): `ev_c2838dcab934e3acadaee8f045b502ff21b68f2ca755895dfb1a7c5d2e47551f` (edge-to-edge 21-cassette shelf)
+    - `640×900` (`/shop/fold-wallet`): `ev_5ed72d263149d4144bfe332dd99cd313b3237d8781ae13b6af84e582b4da5f93` (clean stacked tablet layout)
+    - `1280×720` (`/shop/fold-wallet`): `ev_f8837a590d4fa169f1204420ecaafaac8f769eeed38830a287bd22c29e13fc2a` (clean inline `xl:` desktop plane)
+    - `932×430` (`/about`): `ev_124c1784c3b2bd16a8589841dbf51abbead6e7622b7e3a28d4921a8812954143` (clean 4-col landscape contact sheet, uncrowded headers)
+- **Remaining Limitations (Honest Disclosure)**:
+  - Individual screenshots were NOT captured for every intermediate width in the 22-entry prompt list (`340`, `360`, `375`, `393`, `414`, `430`, `480`, `600`, `820`, `900`, `1366`, `1600` were not separately captured in this sprint; fluid `clamp()`/flex/grid rules cover them continuously).
+  - Locked `100dvh` bezel (per prior user request) means constrained viewports and long panels rely on internal `.pd-admin-scroll` rather than outer document scrolling.
+  - No Lighthouse CLI audit was run; Vitest logs non-failing `act(...)` warnings; no real backend auth/payment/email transmission exists (local-only demo).
+
+---
+
+## Brand Logo & Icon Integration (`COMPLETED`, uncommitted)
+
+- **Official Asset Integration**: Saved user-supplied `1254×1254` artwork strictly inside the project (`client/public/brand/logo-master.webp` after restructuring, originally `public/brand/logo-master.webp`) with zero external path references. Generated `logo-full-512.webp`, pure `376×376` mascot head/hair/face crop derivatives (`mascot-icon-128.webp`, `mascot-icon-256.webp`), framed `og-image.jpg` (`1200×630`), multi-res `favicon.ico` (`16/32/48`), `favicon-16x16.png`, `favicon-32x32.png`, `apple-touch-icon.png` (`180×180`), `icon-192.png`, `icon-512.png`, and `site.webmanifest`.
+- **Reusable System**: Added `BrandIcon`, `BrandWordmark`, `BrandLogo`, `brandAssets.ts`, and slim polarity-aware global `BrandFooter` inside `AppShell`. Integrated across header (mascot-only below `350px`), global footer, intro, About 35mm plaque, 404, CartDrawer empty state, DemoNoticeModal, MenuLevels footer, and Admin header (zero logos on product photos/cards/thumbnails).
+- **REA Verification (`http://127.0.0.1:4173/`, Chromium `159.0.8154.113`, `0` errors across all 9 widths)**: `320×740` (`ev_75c637d447ec50c3eef11f27d3228e470ea289d60cc61b910bee90732114edb2`), `360×800` (`ev_96a349d506ed68a8ce795728601ef34b89381ef005b18a08cd98ba2e5000e9f2`), `390×844` (`ev_a336141b7bb8df41e468f80405903ce5381ccaaf6693bc5091979a051a7d208f`), `430×932` (`ev_1d2dff07a391df2e54ed00ad249c3fa1c34d38bc2e9fc917b68a3786acf8529b`), `768×1024` (`ev_b638c6e0d5df40a83e5ac2e93ec185c1319c35c3825a68b241402c87171b45de`), `1024×768` (`ev_f9b8a38f2ab79e2f70ad08f2002ecd171f8ccb6a43e189adc691cb61f312d6cd`), `1280×720` (`ev_ceab6241d241a81f9a76af8871804bd1264db69a446eb04e87f9fcd1b19c4aa7`), `1440×900` (`ev_0e3e439fe00295c7929824eeb33cbf2f07d4880f1bd76f5f647ed21f5ff5358d`), `1920×1080` (`ev_67bb16a6d0609fbf8b817bb212860a8241342ab44f79ab87fe6e42d155588baf`).
+
+---
+
+## Workspace Restructuring & Vercel Deployment Preparation (`COMPLETED`, uncommitted on `5cc2e69`)
+
+- **Architecture Decision**: Codebase audit confirmed PESKY DUST is a pure client-side React 19 + Vite 8 + TypeScript 7 SPA (zero backend server, zero database, zero `fetch`/API/WebSocket calls, zero `import.meta.env`/`process.env` usage). Migrated frontend cleanly into `client/` (`@pesky-dust/client` npm workspace) preserving internal paths (`src/`, `public/`, `index.html`, `tsconfig.json`, `vite.config.ts`) without inventing empty `server/` or `shared/` directories.
+- **Deployment Files Added/Updated**: `client/package.json`, root `package.json` (`workspaces: ["client"]`), regenerated root `package-lock.json`, `vercel.json` (`outputDirectory: "client/dist"`, SPA fallback excluding `/api/`, immutable `/assets/*` cache + security headers), `.env.example` (placeholder-only), `.gitignore` (added `.vercel/`, `client/dist/`, `client/node_modules/`, `server/dist/`, `server/node_modules/`), and `README.md`.
+- **Verification (post-migration, from repo root)**:
+  - `npm install`: Clean (`0` vulnerabilities, `@pesky-dust/client@0.0.0 -> .\client`).
+  - `npm run typecheck`: **0 errors**.
+  - `npm --workspace=client exec -- vitest run --maxWorkers=2`: **9/9 test files, 27/27 tests passed**.
+  - `npm run build`: **Succeeded** in `1.70s` (`client/dist/`, `2861` modules — identical to baseline).
+  - Secret scan: **0** secret patterns found.
+  - REA Regression (`http://127.0.0.1:4173/`, serving `client/dist/`): Desktop `1440×900` (`ev_a665f7b1ef6ea3dd7eb1962afc687d2a39d3db7331ead671c10436175f024b88`, `21/21` steps, `187/187` transactions, `0` failed, `0` errors) and Mobile `390×844` (`ev_16b7ff3295c6a242de8436ece94b94b9c83bf402a53714eed7f1e52d488001f8`, `7/7` steps, `57/57` transactions, `0` failed, `0` errors).
+- **Note**: Old root `dist/` (gitignored) was left untouched per non-deletion safety; active production build output is now `client/dist/`. No commits, pushes, or deployments were performed.
