@@ -57,28 +57,28 @@ export function ColorwayMixer() {
     <section
       id="tool-mixer"
       aria-labelledby="tool-mixer-heading"
-      className="scroll-mt-24 rounded-card border border-[var(--border-hairline)] bg-[#191c21]/90 p-5 sm:p-8"
+      className="scroll-mt-24 rounded-card border border-[var(--border-hairline)] bg-[#191c21]/90 p-4 sm:p-6"
     >
-      <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
+      <div className="mb-2 flex flex-wrap items-baseline justify-between gap-1 sm:mb-3">
         <div>
-          <p className="tabular-nums-mono text-[11px] tracking-[0.2em] text-brass uppercase">
+          <p className="tabular-nums-mono hidden text-[10px] tracking-[0.2em] text-brass uppercase sm:block">
             Instrument 01
           </p>
-          <h2 id="tool-mixer-heading" className="mt-1 font-display text-2xl font-bold text-fg-primary sm:text-3xl">
+          <h2 id="tool-mixer-heading" className="font-display text-lg font-bold text-fg-primary sm:mt-0.5 sm:text-2xl">
             Colorway Contrast Mixer
           </h2>
         </div>
-        <p className="tabular-nums-mono text-[11px] tracking-[0.14em] text-fg-muted uppercase">
+        <p className="tabular-nums-mono hidden text-[10px] tracking-[0.14em] text-fg-muted uppercase sm:block">
           Live WCAG 2.1 Ratio
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-3 sm:gap-5 lg:grid-cols-12">
         {/* Original vector leather specimen preview */}
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-[var(--border-hairline)] bg-[#121418] p-6 lg:col-span-6">
+        <div className="grid grid-cols-[120px_1fr] items-center gap-3 rounded-2xl border border-[var(--border-hairline)] bg-[#121418] p-2.5 sm:flex sm:flex-col sm:justify-center sm:p-4 lg:col-span-5">
           <svg
             viewBox="0 0 360 220"
-            className="w-full max-w-[340px]"
+            className="w-full max-w-[120px] sm:max-w-[235px]"
             role="img"
             aria-label={`Leather specimen preview with hide ${hideHex}, edge paint ${edgeHex}, and hardware ${hardwareHex}`}
           >
@@ -132,33 +132,33 @@ export function ColorwayMixer() {
             </text>
           </svg>
 
-          <div className="mt-6 grid w-full grid-cols-2 gap-3">
-            <div className="rounded-xl border border-[var(--border-hairline)] bg-[#191c22] p-3">
-              <p className="tabular-nums-mono text-[10px] tracking-[0.16em] text-fg-muted uppercase">
+          <div className="grid w-full grid-cols-2 gap-2 sm:mt-3 sm:gap-2.5">
+            <div className="rounded-xl border border-[var(--border-hairline)] bg-[#191c22] p-2 sm:p-2.5">
+              <p className="tabular-nums-mono text-[9px] tracking-[0.12em] text-fg-muted uppercase sm:text-[10px] sm:tracking-[0.14em]">
                 Edge vs Hide
               </p>
               <p
                 data-testid="mixer-edge-ratio"
-                className="tabular-nums-mono mt-1 text-xl font-semibold text-fg-primary"
+                className="tabular-nums-mono mt-0.5 text-sm font-semibold text-fg-primary sm:text-lg"
               >
                 {edgeVsHide.toFixed(2)}:1
               </p>
-              <p className={`text-[11px] font-medium ${edgeGrade.passing ? 'text-emerald-300' : 'text-amber-300'}`}>
+              <p className={`text-[9px] font-medium sm:text-[10px] ${edgeGrade.passing ? 'text-emerald-300' : 'text-amber-300'}`}>
                 {edgeGrade.label}
               </p>
             </div>
 
-            <div className="rounded-xl border border-[var(--border-hairline)] bg-[#191c22] p-3">
-              <p className="tabular-nums-mono text-[10px] tracking-[0.16em] text-fg-muted uppercase">
-                Hardware vs Hide
+            <div className="rounded-xl border border-[var(--border-hairline)] bg-[#191c22] p-2 sm:p-2.5">
+              <p className="tabular-nums-mono text-[9px] tracking-[0.12em] text-fg-muted uppercase sm:text-[10px] sm:tracking-[0.14em]">
+                HW vs Hide
               </p>
               <p
                 data-testid="mixer-hw-ratio"
-                className="tabular-nums-mono mt-1 text-xl font-semibold text-fg-primary"
+                className="tabular-nums-mono mt-0.5 text-sm font-semibold text-fg-primary sm:text-lg"
               >
                 {hardwareVsHide.toFixed(2)}:1
               </p>
-              <p className={`text-[11px] font-medium ${hwGrade.passing ? 'text-emerald-300' : 'text-amber-300'}`}>
+              <p className={`text-[9px] font-medium sm:text-[10px] ${hwGrade.passing ? 'text-emerald-300' : 'text-amber-300'}`}>
                 {hwGrade.label}
               </p>
             </div>
@@ -166,7 +166,7 @@ export function ColorwayMixer() {
         </div>
 
         {/* Swatch & native color controls */}
-        <div className="space-y-6 lg:col-span-6">
+        <div className="space-y-2 sm:space-y-3 lg:col-span-7">
           <SwatchGroup
             label="Hide Surface"
             selectedHex={hideHex}
@@ -204,13 +204,13 @@ interface SwatchGroupProps {
 
 function SwatchGroup({ label, selectedHex, swatches, onSelect, inputId }: SwatchGroupProps) {
   return (
-    <fieldset className="space-y-2.5">
+    <fieldset className="space-y-1.5">
       <div className="flex items-center justify-between gap-3">
-        <legend className="tabular-nums-mono text-[11px] tracking-[0.16em] text-fg-secondary uppercase">
+        <legend className="tabular-nums-mono text-[10px] tracking-[0.16em] text-fg-secondary uppercase">
           {label}
         </legend>
         <label htmlFor={inputId} className="inline-flex cursor-pointer items-center gap-2">
-          <span className="tabular-nums-mono text-[11px] text-fg-muted uppercase">
+          <span className="tabular-nums-mono text-[10px] text-fg-muted uppercase">
             {selectedHex}
           </span>
           <input
@@ -218,12 +218,12 @@ function SwatchGroup({ label, selectedHex, swatches, onSelect, inputId }: Swatch
             type="color"
             value={selectedHex}
             onChange={(event) => onSelect(event.target.value.toUpperCase())}
-            className="h-7 w-7 cursor-pointer rounded border border-[var(--border-pill)] bg-transparent"
+            className="h-6 w-6 cursor-pointer rounded border border-[var(--border-pill)] bg-transparent"
           />
         </label>
       </div>
 
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-1 sm:gap-1.5">
         {swatches.map((swatch) => {
           const isSelected = swatch.hex.toUpperCase() === selectedHex.toUpperCase();
           return (
@@ -232,7 +232,7 @@ function SwatchGroup({ label, selectedHex, swatches, onSelect, inputId }: Swatch
               type="button"
               aria-pressed={isSelected}
               onClick={() => onSelect(swatch.hex)}
-              className={`inline-flex min-h-11 items-center gap-2 rounded-pill border px-3.5 text-xs transition-colors ${
+              className={`inline-flex min-h-7 items-center gap-1 rounded-pill border px-2 text-[10px] transition-colors sm:min-h-9 sm:gap-1.5 sm:px-3 sm:text-[11px] ${
                 isSelected
                   ? 'border-brass bg-white/10 font-medium text-fg-primary'
                   : 'border-[var(--border-pill)] bg-[#14161a] text-fg-secondary hover:border-fg-primary hover:text-fg-primary'

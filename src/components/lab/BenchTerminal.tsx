@@ -104,9 +104,9 @@ export function BenchTerminal() {
     <section
       id="tool-terminal"
       aria-labelledby="tool-terminal-heading"
-      className="scroll-mt-24 rounded-card border border-[var(--border-hairline)] bg-[#191c21]/90 p-5 sm:p-8"
+      className="scroll-mt-24 rounded-card border border-[var(--border-hairline)] bg-[#191c21]/90 p-4 sm:p-6"
     >
-      <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
+      <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
         <div>
           <p className="tabular-nums-mono text-[11px] tracking-[0.2em] text-brass uppercase">
             Instrument 04
@@ -138,7 +138,7 @@ export function BenchTerminal() {
           role="log"
           aria-live="polite"
           data-testid="terminal-output"
-          className="max-h-72 min-h-48 space-y-4 overflow-y-auto p-4 font-mono text-xs leading-relaxed sm:p-5"
+          className="max-h-56 min-h-40 space-y-3 overflow-y-auto p-4 font-mono text-xs leading-relaxed sm:p-5"
         >
           {entries.length === 0 ? (
             <p className="text-fg-muted">Log cleared. Enter a command such as "help".</p>

@@ -48,15 +48,6 @@ export function HorizonIntro({ onEnter }: HorizonIntroProps) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   });
 
-  function handleWheel(event: React.WheelEvent<HTMLElement>) {
-    if (activeOverlay !== 'none') {
-      return;
-    }
-    if (event.deltaY > 22) {
-      triggerEnter();
-    }
-  }
-
   function handleTouchStart(event: React.TouchEvent<HTMLElement>) {
     const firstTouch = event.touches[0];
     if (firstTouch) {
@@ -78,10 +69,9 @@ export function HorizonIntro({ onEnter }: HorizonIntroProps) {
   return (
     <section
       aria-label="PESKY DUST Studio Introduction"
-      onWheel={handleWheel}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      className="relative flex min-h-[calc(100dvh-(var(--pd-frame-pad)*2))] flex-1 flex-col items-center justify-between overflow-hidden px-[var(--pd-gutter)] pt-24 pb-10 select-none md:pt-28 md:pb-12"
+      className="relative flex min-h-0 flex-1 flex-col items-center justify-between overflow-hidden px-[var(--pd-gutter)] pt-20 pb-8 select-none md:pt-24 md:pb-10"
     >
       {/* Subtle architectural drafting triangulation lines */}
       <svg
@@ -158,7 +148,7 @@ export function HorizonIntro({ onEnter }: HorizonIntroProps) {
 
       <div className="relative z-10 flex flex-col items-center gap-1.5 text-center">
         <span className="tabular-nums-mono text-[10px] tracking-[0.26em] text-fg-muted uppercase">
-          Start to scroll or press enter
+          Tap enter showcase to explore
         </span>
         <ArrowDown className="h-3.5 w-3.5 text-fg-muted opacity-75" aria-hidden="true" />
       </div>

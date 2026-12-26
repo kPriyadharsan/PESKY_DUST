@@ -63,7 +63,7 @@ export function SlideReelViewer({ essay, onPrevEssay, onNextEssay }: SlideReelVi
       className="overflow-hidden rounded-card border border-[var(--border-hairline)] bg-[#14161a]"
     >
       {/* Backlit Glass Slide Viewport */}
-      <div className="relative aspect-[16/10] max-h-[500px] w-full overflow-hidden bg-[#101216]">
+      <div className="relative aspect-[16/10] max-h-[26dvh] w-full overflow-hidden bg-[#101216] sm:max-h-[38dvh] lg:max-h-[50dvh]">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={`${essay.id}-${frameIndex}`}
@@ -115,18 +115,18 @@ export function SlideReelViewer({ essay, onPrevEssay, onNextEssay }: SlideReelVi
         </AnimatePresence>
 
         {/* Bottom caption scrim */}
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/92 via-black/70 to-transparent p-5 pt-12 sm:p-7 sm:pt-14">
-          <p className="tabular-nums-mono text-[10px] tracking-[0.2em] text-brass uppercase">
+        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/92 via-black/70 to-transparent p-3.5 pt-8 sm:p-6 sm:pt-12">
+          <p className="tabular-nums-mono text-[9px] tracking-[0.18em] text-brass uppercase sm:text-[10px]">
             {activeFrame.technicalNote}
           </p>
-          <p className="mt-1.5 max-w-[58ch] font-serif text-lg leading-snug text-white italic sm:text-2xl">
+          <p className="mt-1 max-w-[58ch] font-serif text-sm leading-snug text-white italic sm:text-xl">
             {activeFrame.caption}
           </p>
         </div>
       </div>
 
       {/* Controls & Progress */}
-      <div className="space-y-4 border-t border-white/10 bg-[#171a20] p-4 sm:p-6">
+      <div className="space-y-2.5 border-t border-white/10 bg-[#171a20] p-3 sm:space-y-3.5 sm:p-5">
         <div
           role="progressbar"
           aria-label="Frame playback progress"

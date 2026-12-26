@@ -30,33 +30,35 @@ export function FilmsRoute() {
   return (
     <main
       aria-label="Motion Archive"
-      className="mx-auto w-full max-w-5xl space-y-6 px-[var(--pd-gutter)] pt-24 pb-20 md:pt-28"
+      className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-between gap-3 px-[var(--pd-gutter)] pt-16 pb-4 md:pt-[4.75rem] md:pb-5"
     >
-      <header className="max-w-3xl space-y-4">
-        <p className="tabular-nums-mono text-[11px] tracking-[0.22em] text-brass uppercase">
+      <header className="flex flex-col gap-0.5">
+        <p className="tabular-nums-mono text-[10px] tracking-[0.22em] text-brass uppercase">
           06 · Motion Archive · Slide Reel
         </p>
-        <h1 className="font-display text-4xl leading-[0.98] font-bold tracking-[-0.025em] text-fg-primary sm:text-5xl md:text-6xl">
-          Three Visual Essays.
-        </h1>
-        <p className="max-w-[54ch] text-sm leading-relaxed text-fg-secondary sm:text-base">
-          Six original architectural macro frames sequenced across three captioned glass-slide
-          reels—lightweight motion without video downloads, pausing automatically when reduced
-          motion is preferred.
-        </p>
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <h1 className="font-display text-2xl leading-[0.98] font-bold tracking-[-0.025em] text-fg-primary sm:text-3xl lg:text-[2.25rem]">
+            Three Visual Essays.
+          </h1>
+          <p className="hidden max-w-[46ch] text-xs text-fg-secondary lg:block">
+            Six macro frames across three captioned slide reels — zero video downloads, reduced-motion safe.
+          </p>
+        </div>
       </header>
 
-      <SlideReelViewer
-        essay={activeEssay}
-        onPrevEssay={() => stepEssay(-1)}
-        onNextEssay={() => stepEssay(1)}
-      />
+      <div className="my-auto grid grid-cols-1 items-stretch gap-4 lg:grid-cols-[1fr_320px]">
+        <SlideReelViewer
+          essay={activeEssay}
+          onPrevEssay={() => stepEssay(-1)}
+          onNextEssay={() => stepEssay(1)}
+        />
 
-      <SlideThumbnailRail
-        essays={FILM_ESSAYS}
-        activeIndex={activeIndex}
-        onSelect={setActiveIndex}
-      />
+        <SlideThumbnailRail
+          essays={FILM_ESSAYS}
+          activeIndex={activeIndex}
+          onSelect={setActiveIndex}
+        />
+      </div>
     </main>
   );
 }

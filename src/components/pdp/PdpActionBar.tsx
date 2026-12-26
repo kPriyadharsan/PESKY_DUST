@@ -46,11 +46,11 @@ export function PdpActionBar({
   }
 
   return (
-    <div className="space-y-3 border-t border-[var(--border-hairline)] pt-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-3 sm:gap-5">
+    <div className="space-y-2 border-t border-[var(--border-hairline)] pt-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2.5">
+        <div className="flex flex-wrap items-center gap-3 sm:gap-4">
           <div>
-            <span className="tabular-nums-mono block text-2xl font-bold tracking-[-0.02em] text-fg-primary sm:text-3xl">
+            <span className="tabular-nums-mono block text-xl font-bold tracking-[-0.02em] text-fg-primary sm:text-2xl">
               {formatUsd(variant.priceCents, { showCents: true })}
             </span>
             <span className="tabular-nums-mono text-[10px] tracking-[0.16em] text-fg-muted uppercase">
@@ -71,7 +71,7 @@ export function PdpActionBar({
               backgroundColor: variant.theme.accentCta,
               color: variant.theme.accentCtaInk,
             }}
-            className="inline-flex min-h-12 items-center gap-2 rounded-pill px-6 text-xs font-semibold tracking-[0.14em] uppercase shadow-md transition-transform hover:opacity-95 active:scale-[0.98]"
+            className="inline-flex min-h-11 items-center gap-2 rounded-pill px-5 text-xs font-semibold tracking-[0.14em] uppercase shadow-md transition-transform hover:opacity-95 active:scale-[0.98]"
           >
             {justAdded ? (
               <>

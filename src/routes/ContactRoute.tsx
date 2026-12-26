@@ -28,9 +28,9 @@ export function ContactRoute() {
   return (
     <main
       aria-label="Studio Desk"
-      className="mx-auto flex w-full max-w-5xl flex-1 flex-col justify-between gap-12 px-[var(--pd-gutter)] pt-24 pb-16 md:pt-28"
+      className="mx-auto flex w-full max-w-5xl flex-1 flex-col justify-between gap-3 px-[var(--pd-gutter)] pt-16 pb-4 sm:gap-5 md:pt-[4.75rem] md:pb-6"
     >
-      <div className="space-y-10">
+      <div className="my-auto space-y-4 sm:space-y-6">
         <ContactGreeting />
 
         <AnimatePresence mode="wait" initial={false}>
@@ -50,7 +50,7 @@ export function ContactRoute() {
                   key={intent.id}
                   type="button"
                   onClick={() => setSelectedIntent(intent)}
-                  className="group flex min-h-44 flex-col justify-between rounded-card border border-[var(--border-hairline)] bg-[#191c21]/85 p-6 text-left transition-colors hover:border-brass hover:bg-[#1f2329]"
+                  className="group flex flex-col justify-between rounded-card border border-[var(--border-hairline)] bg-[#191c21]/85 p-3.5 text-left transition-colors hover:border-brass hover:bg-[#1f2329] sm:min-h-36 sm:p-5"
                 >
                   <div className="flex items-center justify-between">
                     <span className="tabular-nums-mono text-[11px] tracking-[0.2em] text-brass uppercase">
@@ -61,7 +61,7 @@ export function ContactRoute() {
                       aria-hidden="true"
                     />
                   </div>
-                  <div className="space-y-2 pt-8">
+                  <div className="space-y-1 pt-2 sm:space-y-2 sm:pt-8">
                     <h2 className="font-display text-xl font-bold text-fg-primary">
                       {intent.label}
                     </h2>
@@ -88,19 +88,19 @@ export function ContactRoute() {
         </AnimatePresence>
       </div>
 
-      <footer className="flex flex-col items-start justify-between gap-6 border-t border-[var(--border-hairline)] pt-8 text-xs text-fg-secondary sm:flex-row sm:items-end">
-        <div className="space-y-1.5">
+      <footer className="flex flex-row items-center justify-between gap-3 border-t border-[var(--border-hairline)] pt-3 text-xs text-fg-secondary sm:items-end sm:pt-5">
+        <div className="min-w-0 space-y-1">
           <p className="tabular-nums-mono text-[10px] tracking-[0.2em] text-fg-muted uppercase">
             Fictional Project Desk
           </p>
-          <p className="text-fg-primary">{BRAND.emailPlaceholder} · {BRAND.handlePlaceholder}</p>
-          <p className="max-w-[54ch] text-fg-muted">{BRAND.demoNotice}</p>
+          <p className="truncate text-[11px] text-fg-primary sm:text-xs">{BRAND.emailPlaceholder} · {BRAND.handlePlaceholder}</p>
+          <p className="hidden max-w-[54ch] text-fg-muted sm:block">{BRAND.demoNotice}</p>
         </div>
 
         <button
           type="button"
           onClick={openDemoNotice}
-          className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-pill border border-[var(--border-pill)] bg-[var(--surface-pill)] px-4 text-[11px] font-medium tracking-[0.14em] text-fg-primary uppercase transition-colors hover:border-brass"
+          className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-pill border border-[var(--border-pill)] bg-[var(--surface-pill)] px-3 text-[10px] font-medium tracking-[0.12em] text-fg-primary uppercase transition-colors hover:border-brass sm:min-h-11 sm:gap-2 sm:px-4 sm:text-[11px]"
         >
           <Info className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Demo Notice</span>

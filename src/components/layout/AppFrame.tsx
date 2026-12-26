@@ -25,12 +25,9 @@ export function AppFrame({
         }
       : undefined;
 
-  const surfaceLayoutClass =
-    'relative flex min-h-[calc(100dvh-(var(--pd-frame-pad)*2))] flex-col overflow-x-clip overscroll-x-none';
-
   return (
     <div
-      className="pd-frame-shell overflow-x-clip overscroll-x-none"
+      className="pd-frame-shell h-dvh overflow-hidden overscroll-none"
       data-polarity={polarity}
       data-frame-mode={mode}
     >
@@ -42,7 +39,7 @@ export function AppFrame({
       </a>
 
       <div
-        className={`pd-frame-surface transition-[background,color] duration-[650ms] ease-[var(--pd-ease-backdrop)] ${surfaceLayoutClass}`}
+        className="pd-frame-surface relative flex h-full min-h-0 flex-col overflow-hidden overscroll-none transition-[background,color] duration-[650ms] ease-[var(--pd-ease-backdrop)]"
         style={customBackdropStyle}
       >
         <CrosshairTicks />

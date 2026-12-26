@@ -52,9 +52,9 @@ export function PatinaSimulator() {
     <section
       id="tool-patina"
       aria-labelledby="tool-patina-heading"
-      className="scroll-mt-24 rounded-card border border-[var(--border-hairline)] bg-[#191c21]/90 p-5 sm:p-8"
+      className="scroll-mt-24 rounded-card border border-[var(--border-hairline)] bg-[#191c21]/90 p-4 sm:p-6"
     >
-      <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
+      <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
         <div>
           <p className="tabular-nums-mono text-[11px] tracking-[0.2em] text-brass uppercase">
             Instrument 02
@@ -69,7 +69,7 @@ export function PatinaSimulator() {
       </div>
 
       <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-[var(--border-hairline)] bg-[#121418] p-8 lg:col-span-5">
+        <div className="flex flex-col items-center justify-center rounded-2xl border border-[var(--border-hairline)] bg-[#121418] p-6 lg:col-span-5">
           <div
             data-testid="patina-swatch"
             className="relative flex h-44 w-full max-w-[260px] flex-col justify-between overflow-hidden rounded-2xl border-4 p-4 transition-colors duration-200"

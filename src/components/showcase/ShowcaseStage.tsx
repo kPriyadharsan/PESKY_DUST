@@ -168,7 +168,7 @@ export function ShowcaseStage({
     <main
       aria-label="Interactive product showcase"
       onWheel={handleStageWheel}
-      className="relative flex min-h-[calc(100dvh-(var(--pd-frame-pad)*2))] flex-1 flex-col justify-between overflow-x-clip overscroll-x-none px-[var(--pd-gutter)] pt-20 pb-6 md:pt-24 md:pb-8"
+      className="relative flex min-h-0 flex-1 flex-col justify-between overflow-hidden overscroll-x-none px-[var(--pd-gutter)] pt-20 pb-5 md:pt-24 md:pb-7"
     >
       <h1 className="sr-only">{headingText}</h1>
       <p className="sr-only">{BRAND.tagline}</p>

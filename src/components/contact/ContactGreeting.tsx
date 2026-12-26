@@ -20,11 +20,11 @@ export function ContactGreeting() {
   const copy = GREETING_COPY[period];
 
   return (
-    <header className="space-y-4">
+    <header className="space-y-2.5">
       <p className="tabular-nums-mono text-[11px] tracking-[0.22em] text-brass uppercase">
         07 · Studio Desk
       </p>
-      <h1 className="font-display text-4xl leading-[0.98] font-bold tracking-[-0.025em] text-fg-primary sm:text-5xl md:text-6xl">
+      <h1 className="font-display text-3xl leading-[0.98] font-bold tracking-[-0.025em] text-fg-primary sm:text-5xl">
         <span>{copy.prefix}. </span>
         <span className="font-serif font-normal text-fg-secondary italic">
           How can the desk help?

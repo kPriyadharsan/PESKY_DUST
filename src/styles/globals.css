@@ -31,8 +31,9 @@
     background-color: var(--pd-bezel);
     color: var(--fg-primary);
     font-family: var(--pd-font-sans);
-    overflow-x: clip;
-    overscroll-behavior-x: none;
+    height: 100dvh;
+    overflow: hidden;
+    overscroll-behavior: none;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -40,13 +41,13 @@
 
   body {
     margin: 0;
-    min-height: 100dvh;
+    height: 100dvh;
     background-color: var(--pd-bezel);
     color: var(--fg-primary);
     font-size: var(--pd-text-body);
     line-height: 1.55;
-    overflow-x: clip;
-    overscroll-behavior-x: none;
+    overflow: hidden;
+    overscroll-behavior: none;
   }
 
   :focus-visible {
@@ -61,16 +62,19 @@
 }
 
 .pd-frame-shell {
-  min-height: 100dvh;
+  height: 100dvh;
   padding: var(--pd-frame-pad);
   background-color: var(--pd-bezel);
+  overflow: hidden;
 }
 
 .pd-frame-surface {
-  min-height: calc(100dvh - (var(--pd-frame-pad) * 2));
+  height: 100%;
+  min-height: 0;
   border-radius: var(--pd-radius-frame);
   background: var(--surface-backdrop);
   border: 1px solid var(--border-hairline);
+  overflow: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {

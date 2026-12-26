@@ -202,9 +202,9 @@ export function AcousticBench() {
     <section
       id="tool-acoustic"
       aria-labelledby="tool-acoustic-heading"
-      className="scroll-mt-24 rounded-card border border-[var(--border-hairline)] bg-[#191c21]/90 p-5 sm:p-8"
+      className="scroll-mt-24 rounded-card border border-[var(--border-hairline)] bg-[#191c21]/90 p-4 sm:p-6"
     >
-      <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
+      <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
         <div>
           <p className="tabular-nums-mono text-[11px] tracking-[0.2em] text-brass uppercase">
             Instrument 03

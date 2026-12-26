@@ -19,8 +19,8 @@ export function PdpOverviewPanel({
   onSelectAngle,
 }: PdpOverviewPanelProps) {
   return (
-    <div className="space-y-4">
-      <div className="space-y-1.5">
+    <div className="space-y-2.5 lg:space-y-3">
+      <div className="space-y-1">
         <p className="tabular-nums-mono text-[11px] tracking-[0.22em] text-fg-muted uppercase">
           {family.overline} · {categoryLabel}
         </p>
@@ -81,25 +81,25 @@ export function PdpOverviewPanel({
       </div>
 
       <div>
-        <h1 className="font-display text-3xl leading-[0.95] font-bold tracking-[-0.025em] text-fg-primary uppercase sm:text-4xl lg:text-5xl">
+        <h1 className="font-display text-3xl leading-[0.95] font-bold tracking-[-0.025em] text-fg-primary uppercase sm:text-4xl lg:text-[2.75rem]">
           {family.name}
         </h1>
-        <p className="mt-1.5 font-serif text-2xl leading-tight text-fg-secondary italic sm:text-3xl">
+        <p className="mt-1 font-serif text-xl leading-tight text-fg-secondary italic sm:text-2xl">
           {variant.editionLabel} Edition
         </p>
       </div>
 
-      <p className="hidden text-sm leading-relaxed text-fg-secondary lg:block">{family.tagline}</p>
+      <p className="hidden text-xs leading-relaxed text-fg-secondary lg:block">{family.tagline}</p>
 
-      <p className="max-w-[48ch] text-sm leading-relaxed text-fg-secondary">
+      <p className="max-w-[48ch] text-xs leading-relaxed text-fg-secondary sm:text-sm">
         {family.description}
       </p>
 
-      <ul aria-label="Key product attributes" className="flex flex-wrap gap-2 pt-1">
+      <ul aria-label="Key product attributes" className="flex flex-wrap gap-1.5 pt-0.5">
         {family.attributeChips.map((chip, index) => (
           <li
             key={chip}
-            className={`rounded-pill border border-[var(--border-pill)] bg-[var(--surface-pill)] px-3.5 py-1.5 text-xs text-fg-secondary ${
+            className={`rounded-pill border border-[var(--border-pill)] bg-[var(--surface-pill)] px-3 py-1 text-[11px] text-fg-secondary ${
               index >= 2 ? 'hidden lg:inline-flex' : 'inline-flex'
             }`}
           >
@@ -108,11 +108,11 @@ export function PdpOverviewPanel({
         ))}
       </ul>
 
-      <div className="hidden space-y-2 pt-1 lg:block">
-        <p className="tabular-nums-mono text-xs text-fg-muted">
+      <div className="hidden space-y-1 pt-0.5 lg:block">
+        <p className="tabular-nums-mono text-[11px] text-fg-muted">
           Dimensions: {family.dimensions} · SKU {variant.sku}
         </p>
-        <p className="max-w-[46ch] font-serif text-base leading-snug text-fg-muted italic">
+        <p className="hidden max-w-[46ch] font-serif text-sm leading-snug text-fg-muted italic xl:block">
           “{family.craftQuote}”
         </p>
       </div>

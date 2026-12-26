@@ -127,7 +127,7 @@ export function MockInquiryForm({ intent, onBack }: MockInquiryFormProps) {
     <form
       noValidate
       onSubmit={handleSubmit}
-      className="space-y-6 rounded-card border border-[var(--border-hairline)] bg-[#191c21]/92 p-6 sm:p-8"
+      className="space-y-3 rounded-card border border-[var(--border-hairline)] bg-[#191c21]/92 p-4 sm:space-y-5 sm:p-6"
     >
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-hairline)] pb-4">
         <div>
@@ -206,7 +206,7 @@ export function MockInquiryForm({ intent, onBack }: MockInquiryFormProps) {
         </label>
         <textarea
           id="contact-message"
-          rows={4}
+          rows={3}
           value={message}
           onChange={(event) => setMessage(event.target.value)}
           placeholder={intent.placeholder}

@@ -40,7 +40,7 @@ export function PdpGalleryStage({ family, variant, angle }: PdpGalleryStageProps
           transition={
             prefersReducedMotion ? { duration: 0.1 } : { duration: 0.3, ease: [0.22, 1, 0.36, 1] }
           }
-          className="relative z-10 w-full max-w-[270px] sm:max-w-[330px] lg:max-w-[420px]"
+          className="relative z-10 w-full max-w-[min(220px,28dvh)] sm:max-w-[min(320px,40dvh)] lg:max-w-[min(390px,45dvh)]"
         >
           <ProductVisual
             src={activeSrc}

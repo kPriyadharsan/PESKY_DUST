@@ -98,10 +98,10 @@ export function ProductDetailView({ slug }: ProductDetailViewProps) {
   return (
     <main
       aria-label={`${family.name}, ${variant.editionLabel} Edition`}
-      className="flex flex-1 flex-col justify-between px-[var(--pd-gutter)] pt-20 pb-6 md:pt-24 md:pb-8"
+      className="flex min-h-0 flex-1 flex-col justify-between px-[var(--pd-gutter)] pt-16 pb-3 md:pt-[4.75rem] md:pb-4"
     >
       {/* Top control bar */}
-      <div className="flex flex-wrap items-start justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <PdpHeaderPills activeMode={panelMode} onSelectMode={setPanelMode} />
         <SwatchDots
           variants={family.variants}
@@ -111,7 +111,7 @@ export function ProductDetailView({ slug }: ProductDetailViewProps) {
       </div>
 
       {/* Desktop 2-column editorial split / Tablet & Mobile vertical stack */}
-      <div className="my-auto grid grid-cols-1 items-center gap-6 py-6 lg:grid-cols-[46%_54%] lg:gap-10">
+      <div className="my-auto grid grid-cols-1 items-center gap-3 py-2 lg:grid-cols-[48%_52%] lg:gap-8 lg:py-2">
         <div className="order-1">
           <AnimatePresence mode="wait" initial={false}>
             {panelMode === 'overview' ? (

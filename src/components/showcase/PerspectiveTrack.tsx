@@ -73,9 +73,9 @@ export function PerspectiveTrack({
       onPointerDown={handlePointerDown}
       onPointerUp={handlePointerUp}
       style={{ touchAction: 'pan-y' }}
-      className="relative z-10 flex flex-1 items-center justify-center overflow-hidden py-2 select-none md:py-4"
+      className="relative z-10 flex min-h-0 flex-1 items-center justify-center overflow-hidden py-2 select-none md:py-3"
     >
-      <div className="relative flex h-[280px] w-full max-w-[1320px] items-center justify-center sm:h-[340px] md:h-[400px] lg:h-[430px]">
+      <div className="relative flex h-full max-h-[430px] w-full max-w-[1320px] items-center justify-center">
         {entries.map((entry, index) => {
           const offset = getCircularOffset(index, activeIndex, total);
           const absOffset = Math.abs(offset);
@@ -128,7 +128,7 @@ export function PerspectiveTrack({
               }
               style={{ zIndex }}
               aria-hidden={!isActive}
-              className={`absolute w-[250px] sm:w-[295px] md:w-[340px] lg:w-[380px] ${visibilityResponsiveClass} ${
+              className={`absolute w-[min(250px,36dvh)] sm:w-[min(295px,40dvh)] md:w-[min(340px,44dvh)] lg:w-[min(380px,46dvh)] ${visibilityResponsiveClass} ${
                 isVisible ? 'pointer-events-auto' : 'pointer-events-none'
               }`}
             >

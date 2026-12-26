@@ -35,7 +35,10 @@ export function AppShell() {
       <SiteIndexSrOnly />
       <FloatingHeader />
 
-      <div id="pd-main-content" className="flex flex-1 flex-col">
+      <div
+        id="pd-main-content"
+        className="flex min-h-0 flex-1 flex-col overflow-hidden"
+      >
         <Outlet />
       </div>
 

@@ -9,7 +9,7 @@ describe('PESKY DUST M5 editorial, studio lab, films, and contact routes', () =>
     window.localStorage.clear();
   });
 
-  it('renders all 4 Material Archive specimen plates on /about', async () => {
+  it('steps through all 4 Material Archive specimen plates on /about inside a single screen', async () => {
     const router = createMemoryRouter(appRoutes, { initialEntries: ['/about'] });
     render(<App router={router} />);
 
@@ -21,38 +21,50 @@ describe('PESKY DUST M5 editorial, studio lab, films, and contact routes', () =>
       ),
     ).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: /proportion before ornament/i })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 2, name: /honest surfaces & dry texture/i })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 2, name: /skived planes & locked tension/i })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 2, name: /built to record quiet wear/i })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /^material$/i }));
+    expect(await screen.findByRole('heading', { level: 2, name: /honest surfaces & dry texture/i })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /^construction$/i }));
+    expect(await screen.findByRole('heading', { level: 2, name: /skived planes & locked tension/i })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /^longevity$/i }));
+    expect(await screen.findByRole('heading', { level: 2, name: /built to record quiet wear/i })).toBeInTheDocument();
   });
 
-  it('operates all 4 Studio Lab instruments on /lab', async () => {
+  it('operates all 4 tabbed Studio Lab instruments on /lab', async () => {
     const router = createMemoryRouter(appRoutes, { initialEntries: ['/lab'] });
     render(<App router={router} />);
 
     expect(
-      await screen.findByRole('heading', { level: 1, name: /material & signal instruments/i }),
+      await screen.findByRole(
+        'heading',
+        { level: 1, name: /material & signal instruments/i },
+        { timeout: 4000 },
+      ),
     ).toBeInTheDocument();
 
-    // 1. Colorway Contrast Mixer recalculates WCAG ratio
+    // 1. Colorway Contrast Mixer (default active tab)
     const initialEdgeRatio = screen.getByTestId('mixer-edge-ratio').textContent;
     fireEvent.click(screen.getByRole('button', { name: /obsidian ink/i }));
-    const updatedEdgeRatio = screen.getByTestId('mixer-edge-ratio').textContent;
-    expect(updatedEdgeRatio).not.toBe(initialEdgeRatio);
+    expect(screen.getByTestId('mixer-edge-ratio').textContent).not.toBe(initialEdgeRatio);
 
-    // 2. Patina Timeline Simulator updates Year readout
-    const slider = screen.getByLabelText(/estimated rotation age/i);
+    // 2. Patina Timeline Simulator tab
+    fireEvent.click(screen.getByRole('tab', { name: /patina timeline/i }));
+    const slider = await screen.findByLabelText(/estimated rotation age/i);
     fireEvent.change(slider, { target: { value: '4.5' } });
     expect(screen.getByTestId('patina-year-readout')).toHaveTextContent('Year 4.5');
 
-    // 3. Acoustic Bench user-triggered start / stop (safe fallback when Web Audio unavailable in jsdom)
-    fireEvent.click(screen.getByRole('button', { name: /start tone/i }));
+    // 3. Acoustic Bench tab
+    fireEvent.click(screen.getByRole('tab', { name: /acoustic bench/i }));
+    fireEvent.click(await screen.findByRole('button', { name: /start tone/i }));
     expect(screen.getByTestId('acoustic-status').textContent).toMatch(/simulated|active/i);
     fireEvent.click(screen.getByRole('button', { name: /mute \/ stop/i }));
     expect(screen.getByTestId('acoustic-status').textContent).toMatch(/muted/i);
 
-    // 4. Bench Terminal executes deterministic read-only commands
-    const terminalInput = screen.getByLabelText(/pd>/i);
+    // 4. Bench Terminal tab
+    fireEvent.click(screen.getByRole('tab', { name: /bench terminal/i }));
+    const terminalInput = await screen.findByLabelText(/pd>/i);
     fireEvent.change(terminalInput, { target: { value: 'polarity' } });
     fireEvent.click(screen.getByRole('button', { name: /^run$/i }));
     expect(screen.getByTestId('terminal-output')).toHaveTextContent(/dark:\s+8 editions/i);
@@ -64,7 +76,11 @@ describe('PESKY DUST M5 editorial, studio lab, films, and contact routes', () =>
     render(<App router={router} />);
 
     expect(
-      await screen.findByRole('heading', { level: 1, name: /three visual essays/i }),
+      await screen.findByRole(
+        'heading',
+        { level: 1, name: /three visual essays/i },
+        { timeout: 4000 },
+      ),
     ).toBeInTheDocument();
 
     const playToggle = screen.getByRole('button', { name: /play|pause/i });
@@ -84,13 +100,11 @@ describe('PESKY DUST M5 editorial, studio lab, films, and contact routes', () =>
     expect(await screen.findByLabelText(/name \(placeholder\)/i)).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: 'Product Question' })).toBeInTheDocument();
 
-    // Empty submit shows inline validation messages
     fireEvent.click(screen.getByRole('button', { name: /simulate submit/i }));
     expect(screen.getByText(/at least 2 characters/i)).toBeInTheDocument();
     expect(screen.getByText(/valid demo email/i)).toBeInTheDocument();
     expect(screen.getByText(/at least 10 characters/i)).toBeInTheDocument();
 
-    // Valid submit shows non-transmission confirmation
     fireEvent.change(screen.getByLabelText(/name \(placeholder\)/i), { target: { value: 'Alex' } });
     fireEvent.change(screen.getByLabelText(/email \(demo format only\)/i), {
       target: { value: 'alex@example.com' },

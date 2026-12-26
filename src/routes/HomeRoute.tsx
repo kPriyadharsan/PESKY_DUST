@@ -70,7 +70,7 @@ export function HomeRoute() {
           transition={
             prefersReducedMotion ? { duration: 0.1 } : { duration: 0.42, ease: [0.22, 1, 0.36, 1] }
           }
-          className="flex flex-1 flex-col"
+          className="flex min-h-0 flex-1 flex-col"
         >
           <HorizonIntro onEnter={handleEnterShowcase} />
           <p className="sr-only">{BRAND.demoNotice}</p>
@@ -84,7 +84,7 @@ export function HomeRoute() {
           transition={
             prefersReducedMotion ? { duration: 0.1 } : { duration: 0.42, ease: [0.22, 1, 0.36, 1] }
           }
-          className="flex flex-1 flex-col"
+          className="flex min-h-0 flex-1 flex-col"
         >
           <ShowcaseStage headingText={BRAND.name} onReplayIntro={handleReplayIntro} />
         </motion.div>
