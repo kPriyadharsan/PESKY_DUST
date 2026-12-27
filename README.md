@@ -74,15 +74,17 @@ npm run preview      # Preview client/dist/ locally
 
 ## Vercel Deployment Settings
 
-`vercel.json` at the repository root configures deployment automatically:
+Deploy the frontend directly from the **`client`** directory using [client/vercel.json](./client/vercel.json):
 
 - **Framework Preset**: Vite
-- **Root Directory**: `.` (repository root)
-- **Install Command**: `npm install`
+- **Root Directory**: `client`
 - **Build Command**: `npm run build`
-- **Output Directory**: `client/dist`
+- **Output Directory**: `dist` (resolves to `client/dist`)
 - **SPA Fallback**: All non-`/api/` paths fall back to `/index.html` after static files resolve
 - **Environment Variables**: None required for the current pure frontend build (see [`.env.example`](./.env.example))
+- **Monorepo note**: Leave **Include source files outside of the Root Directory** enabled so Vercel uses the root `package.json` (`workspaces: ["client"]`) and `package-lock.json` during install.
+
+*(Root [vercel.json](./vercel.json) is also kept configured with `outputDirectory: "client/dist"` in case a deployment ever uses `.` as Root Directory.)*
 
 ## Project Documentation
 
